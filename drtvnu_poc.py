@@ -10,6 +10,7 @@ No transcoding and no re-hosting: only XML feeds are written.
 
 import argparse
 import base64
+import gzip
 import hashlib
 import json
 import os
@@ -45,6 +46,7 @@ RECENT_LIST_SIZE = 50
 SHOW_WORKERS = 4
 EPISODE_WORKERS = 4
 INDEX_BATCH_WORKERS = 4
+CATALOG_REFRESH_DAYS = 7
 
 SHOWS = [
     {"slug": "de-naeste", "path": "/serie/de-naeste_634934"},
@@ -118,7 +120,11 @@ def jwt_exp(jwt):
 
 
 def http_json(url, data=None, headers=None, form=False, timeout=20):
-    hdrs = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}
+    hdrs = {
+        "User-Agent": "Mozilla/5.0",
+        "Accept": "application/json",
+        "Accept-Encoding": "gzip",
+    }
     if headers:
         hdrs.update(headers)
     body = None
@@ -133,6 +139,8 @@ def http_json(url, data=None, headers=None, form=False, timeout=20):
         url, data=body, headers=hdrs, method="POST" if data is not None else "GET"
     )
     with urllib.request.urlopen(req, timeout=timeout) as resp:
+        if "gzip" in (resp.headers.get("Content-Encoding") or "").lower():
+            return json.loads(gzip.decompress(resp.read()))
         return json.load(resp)
 
 
@@ -431,7 +439,7 @@ def slug_from_show_path(path):
     return match.group(1) if match else segment
 
 
-def discover_recent_shows(token, limit):
+def discover_recent_shows(token, limit, show_path_by_id=None):
     """Pick the newest unique shows from DRTV's 'Netop tilføjet' list."""
     query = common_query()
     query.update({"page": "1", "page_size": str(RECENT_LIST_SIZE), "order": "Desc"})
@@ -443,7 +451,7 @@ def discover_recent_shows(token, limit):
     shows = []
     seen_paths = set()
     seen_slugs = set()
-    show_cache = {}
+    show_path_by_id = dict(show_path_by_id or {})
     for item in items:
         if len(shows) >= limit:
             break
@@ -462,15 +470,16 @@ def discover_recent_shows(token, limit):
                     continue
             if not show_id:
                 continue
-            show = show_cache.get(show_id)
-            if show is None:
+            path = show_path_by_id.get(show_id)
+            if not path:
                 try:
                     show = fetch_item(token, show_id)
-                    show_cache[show_id] = show
+                    path = show.get("path")
+                    if path:
+                        show_path_by_id[show_id] = path
                 except Exception as e:
                     print(f"  recent: skip show {show_id}: {e}", file=sys.stderr)
                     continue
-            path = show.get("path")
         else:
             continue
         if not path or not path.startswith("/serie/"):
@@ -487,7 +496,7 @@ def discover_recent_shows(token, limit):
 
 
 def load_shows_index():
-    default = {"batch_offset": 0, "updated_at": None, "shows": {}}
+    default = {"batch_offset": 0, "updated_at": None, "catalog_updated_at": None, "shows": {}}
     if not SHOWS_INDEX_FILE.exists():
         return default
     try:
@@ -496,6 +505,7 @@ def load_shows_index():
             return default
         data.setdefault("batch_offset", 0)
         data.setdefault("updated_at", None)
+        data.setdefault("catalog_updated_at", None)
         return data
     except Exception as e:
         print(f"shows_index: could not read index: {e}", file=sys.stderr)
@@ -546,7 +556,10 @@ def fetch_all_show_paths(token):
                 if item.get("type") == "show":
                     path = item.get("path") or ""
                     if path.startswith("/serie/"):
-                        paths[path] = item.get("title") or ""
+                        paths[path] = {
+                            "title": item.get("title") or "",
+                            "id": item.get("id") or item.get("showId") or "",
+                        }
             paging = res.get("paging") or {}
             if paging.get("next") and items:
                 page += 1
@@ -555,37 +568,73 @@ def fetch_all_show_paths(token):
     return paths
 
 
+def latest_episode_from_page(data):
+    found = {}
+    collect_episode_dicts(data, found)
+    latest = None
+    latest_title = None
+    for ep in found.values():
+        dt = parse_date((ep.get("customFields") or {}).get("AvailableFrom"))
+        if dt and (latest is None or dt > latest):
+            latest = dt
+            latest_title = ep.get("title")
+    return (latest.isoformat() if latest else None), latest_title
+
+
 def scan_show_latest(token, path):
     try:
         data = fetch_page(token, path)
-        found = {}
-        collect_episode_dicts(data, found)
-        latest = None
-        latest_title = None
-        for ep in found.values():
-            dt = parse_date((ep.get("customFields") or {}).get("AvailableFrom"))
-            if dt and (latest is None or dt > latest):
-                latest = dt
-                latest_title = ep.get("title")
-        return (latest.isoformat() if latest else None), latest_title
+        return latest_episode_from_page(data)
     except Exception as e:
         print(f"shows_index: skip {path}: {e}", file=sys.stderr)
         return None, None
 
 
+def show_id_path_map(index):
+    return {
+        info["id"]: path
+        for path, info in (index or {}).get("shows", {}).items()
+        if isinstance(info, dict) and info.get("id")
+    }
+
+
+def catalog_is_fresh(index):
+    synced = parse_date(index.get("catalog_updated_at"))
+    if not synced:
+        return False
+    return datetime.now(timezone.utc) - synced < timedelta(days=CATALOG_REFRESH_DAYS)
+
+
 def refresh_shows_index(token, batch_size):
     index = load_shows_index()
     shows = index["shows"]
-    try:
-        catalog = fetch_all_show_paths(token)
-    except Exception as e:
-        print(f"shows_index: could not refresh catalog: {e}", file=sys.stderr)
-        catalog = {path: info.get("title") or "" for path, info in shows.items()}
-    for path, title in catalog.items():
-        if path not in shows:
-            shows[path] = {"title": title, "latest": None, "latest_title": None}
-        elif title and not shows[path].get("title"):
-            shows[path]["title"] = title
+    if not catalog_is_fresh(index):
+        try:
+            catalog = fetch_all_show_paths(token)
+        except Exception as e:
+            print(f"shows_index: could not refresh catalog: {e}", file=sys.stderr)
+        else:
+            index["catalog_updated_at"] = datetime.now(timezone.utc).replace(
+                microsecond=0
+            ).isoformat().replace("+00:00", "Z")
+            for path, info in catalog.items():
+                if isinstance(info, dict):
+                    title = info.get("title") or ""
+                    show_id = info.get("id") or ""
+                else:
+                    title = info or ""
+                    show_id = ""
+                if path not in shows:
+                    entry = {"title": title, "latest": None, "latest_title": None}
+                    shows[path] = entry
+                else:
+                    entry = shows[path]
+                if title and not entry.get("title"):
+                    entry["title"] = title
+                if show_id and entry.get("id") != show_id:
+                    entry["id"] = show_id
+    else:
+        print("shows_index: catalog is fresh, skipping catalog refresh", flush=True)
     paths = sorted(shows)
     if not paths:
         save_shows_index(index)
@@ -797,6 +846,7 @@ def render_item_block(entry, slug):
 def build_feed(show, token, latest_seasons, output_dir, verify_streams=False, full_refresh=False):
     slug = show["slug"]
     series = fetch_page(token, show["path"])
+    latest, latest_title = latest_episode_from_page(series)
     series_item = series.get("item") or {}
     show_info = series_item.get("show") or series_item
     seasons = ((show_info.get("seasons") or {}).get("items")) or [series_item]
@@ -944,6 +994,8 @@ def build_feed(show, token, latest_seasons, output_dir, verify_streams=False, fu
         "count": len(sorted_items),
         "image": channel_image,
         "recent": bool(show.get("recent")),
+        "latest": latest,
+        "latest_title": latest_title,
     }
 
 
@@ -1816,9 +1868,9 @@ def main():
     parser.add_argument(
         "--index-batch",
         type=int,
-        default=200,
+        default=100,
         metavar="N",
-        help="refresh N shows in shows_index.json per run (default: 200)",
+        help="refresh N shows in shows_index.json per run (default: 100)",
     )
     parser.add_argument(
         "--verify-streams",
@@ -1835,7 +1887,9 @@ def main():
     token = get_session_token()
     shows = []
     if args.recent:
-        shows = discover_recent_shows(token, args.recent)
+        shows = discover_recent_shows(
+            token, args.recent, show_id_path_map(load_shows_index())
+        )
     if args.recent_days:
         day_shows = find_recent_day_shows(token, args.recent_days, args.index_batch)
         seen_paths = {show["path"] for show in shows}
@@ -1879,6 +1933,7 @@ def main():
     else:
         shows = SHOWS
     feeds_by_slug = {}
+    updated_index = {}
     with ThreadPoolExecutor(max_workers=SHOW_WORKERS) as pool:
         futures = {
             pool.submit(
@@ -1895,9 +1950,24 @@ def main():
         for future in as_completed(futures):
             show = futures[future]
             try:
-                feeds_by_slug[show["slug"]] = future.result()
+                feed = future.result()
+                feeds_by_slug[show["slug"]] = feed
+                if feed.get("latest") is not None:
+                    updated_index[show["path"]] = (
+                        feed["latest"],
+                        feed.get("latest_title"),
+                    )
             except Exception as e:
                 print(f"FAILED {show['slug']}: {e}", file=sys.stderr)
+    if updated_index:
+        index = load_shows_index()
+        for path, (latest, latest_title) in updated_index.items():
+            entry = index["shows"].setdefault(
+                path, {"title": "", "latest": None, "latest_title": None}
+            )
+            entry["latest"] = latest
+            entry["latest_title"] = latest_title
+        save_shows_index(index)
     feeds = [feeds_by_slug[s["slug"]] for s in shows if s["slug"] in feeds_by_slug]
     write_index(feeds, args.output_dir)
 

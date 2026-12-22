@@ -51,7 +51,7 @@ jobs:
         env:
           DR_EMAIL: ${{ secrets.DR_EMAIL }}
           DR_PASSWORD: ${{ secrets.DR_PASSWORD }}
-        run: python3 drtvnu_poc.py _site --latest-seasons 0 --recent 50 --recent-days 30 --index-batch 200
+        run: python3 drtvnu_poc.py _site --latest-seasons 0 --recent 50 --recent-days 30 --index-batch 100
 
       - name: Commit updated show index
         run: |

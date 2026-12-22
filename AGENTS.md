@@ -11,11 +11,12 @@ Actions and GitHub Pages.
   plus `index.html`.
 - Feeds contain direct DR HLS `.m3u8` URLs as enclosures. No transcoding and no
   re-hosting.
-- Current scope: the workflow uses `--recent 50 --recent-days 30` to pick all
-  unique shows currently present in DRTV's 50-item "Netop tilføjet" list
-  (`RECENT_LIST_ID` in `drtvnu_poc.py`), all shows whose latest episode is
-  within 30 days (from persistent `shows_index.json`, refreshed 200 shows per
-  run), plus every show in the built-in `SHOWS` list (16 shows, all pinned via
+- Current scope: the workflow uses `--recent 50 --recent-days 30 --index-batch 100`
+  to pick all unique shows currently present in DRTV's 50-item "Netop tilføjet"
+  list (`RECENT_LIST_ID` in `drtvnu_poc.py`), all shows whose latest episode is
+  within 30 days (from persistent `shows_index.json`, refreshed 100 shows per
+  run; the full catalog is refreshed weekly), plus every show in the built-in
+  `SHOWS` list (16 shows, all pinned via
   `PINNED_SLUGS`, including Frank & Kastaniegaarden, TVA, Horisont, Kommissionen
   and Bluey). The built-in `SHOWS` list is also the fallback when running
   without `--recent`/`--recent-days`. All seasons are included by default
@@ -84,8 +85,9 @@ committed, pushed, uploaded, or posted.
   `watch.html` (standalone HLS player); RSS item `<link>` URLs point at
   `watch.html?show=<slug>&episode=<guid>` and channel links at
   `shows.html#<slug>`.
-- `shows_index.json` is tracked and updated by the workflow each run (200 shows
-  refreshed round-robin); keep its commit identity anonymous.
+- `shows_index.json` is tracked and updated by the workflow each run (100 shows
+  refreshed round-robin; active shows are refreshed for free while building
+  their feeds); keep its commit identity anonymous.
 - When changing shows or episodes, keep feed generation resilient: skip items
   without an available offer or a working manifest instead of failing the
   whole run.
