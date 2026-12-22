@@ -1,0 +1,80 @@
+name: Build and deploy site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install browser login helper
+        run: |
+          npm install -g agent-browser
+          agent-browser install --with-deps
+
+      - name: Check DR credentials
+        env:
+          DR_EMAIL: ${{ secrets.DR_EMAIL }}
+          DR_PASSWORD: ${{ secrets.DR_PASSWORD }}
+        run: |
+          if [ -z "$DR_EMAIL" ] || [ -z "$DR_PASSWORD" ]; then
+            echo "Set the DR_EMAIL and DR_PASSWORD repository secrets first." >&2
+            exit 1
+          fi
+
+      - name: Generate feeds and site
+        env:
+          DR_EMAIL: ${{ secrets.DR_EMAIL }}
+          DR_PASSWORD: ${{ secrets.DR_PASSWORD }}
+        run: python3 drtvnu_poc.py _site --latest-seasons 0 --recent 50 --recent-days 30 --index-batch 200
+
+      - name: Commit updated show index
+        run: |
+          if ! git diff --quiet -- shows_index.json; then
+            git config user.name "drtvnu"
+            git config user.email "372039065+drtvnu@users.noreply.github.com"
+            git add shows_index.json
+            git commit -m "Update show index [skip ci]"
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

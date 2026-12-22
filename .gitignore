@@ -1,0 +1,5 @@
+.env
+.auth/
+__pycache__/
+out/
+_site/
