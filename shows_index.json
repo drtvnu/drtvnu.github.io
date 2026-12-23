@@ -1,6 +1,6 @@
 {
-  "batch_offset": 500,
-  "updated_at": "2026-12-22T22:50:29Z",
+  "batch_offset": 600,
+  "updated_at": "2026-12-23T05:11:03Z",
   "shows": {
     "/serie/10-aar-senere_580994": {
       "title": "10 år senere",
@@ -2524,8 +2524,8 @@
     },
     "/serie/den-store-julefortaelling_636348": {
       "title": "Den Store Julefortælling",
-      "latest": "2026-12-22T05:00:00+00:00",
-      "latest_title": "Den Store Julefortælling: Hil Jolner!",
+      "latest": "2026-12-23T05:00:00+00:00",
+      "latest_title": "Den Store Julefortælling: Brages Klinge",
       "id": "04a96e54-18e1-4343-8ba4-294335045946"
     },
     "/serie/den-store-juniorbagedyst_243244": {
@@ -9922,8 +9922,8 @@
     },
     "/serie/pokemon-_-sol-og-maane_606810": {
       "title": "Pokémon - Sol og måne",
-      "latest": "2026-12-22T04:55:00+00:00",
-      "latest_title": "Pokémon - Sol og måne: Når kun vreden er tilbage",
+      "latest": "2026-12-23T04:55:00+00:00",
+      "latest_title": "Pokémon - Sol og måne: Den kloge holder ud",
       "id": "22449094-9e0d-409b-863f-f162324337aa"
     },
     "/serie/politiet-indefra_214585": {
