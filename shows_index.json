@@ -1,6 +1,6 @@
 {
-  "batch_offset": 600,
-  "updated_at": "2026-12-23T05:11:03Z",
+  "batch_offset": 700,
+  "updated_at": "2026-12-24T05:13:01Z",
   "shows": {
     "/serie/10-aar-senere_580994": {
       "title": "10 år senere",
@@ -298,8 +298,8 @@
     },
     "/serie/aftenshowet_183770": {
       "title": "Aftenshowet",
-      "latest": "2026-12-22T18:01:24+00:00",
-      "latest_title": "Aftenshowet: Smitten er høj op til jul  - hvilke forholdsregler skal tages?",
+      "latest": "2026-12-23T18:00:46+00:00",
+      "latest_title": "Aftenshowet: Lillejuleaften: Julens vigtigste budskab",
       "id": "58d8029a-7064-4f9e-bd5b-b32c00f6e11c"
     },
     "/serie/agent-samsam_402108": {
@@ -1216,8 +1216,8 @@
     },
     "/serie/bluey_227278": {
       "title": "Bluey",
-      "latest": "2022-11-15T06:27:35+00:00",
-      "latest_title": "Bluey: Hammerfiks",
+      "latest": "2022-11-16T06:22:46+00:00",
+      "latest_title": "Bluey: Tryllefjer",
       "id": "e37668b4-e98b-4159-91a1-6e58024c975f"
     },
     "/serie/blyppernes-foerste-aar_456536": {
@@ -2524,8 +2524,8 @@
     },
     "/serie/den-store-julefortaelling_636348": {
       "title": "Den Store Julefortælling",
-      "latest": "2026-12-23T05:00:00+00:00",
-      "latest_title": "Den Store Julefortælling: Brages Klinge",
+      "latest": "2026-12-24T05:00:00+00:00",
+      "latest_title": "Den Store Julefortælling: Den sande jul",
       "id": "04a96e54-18e1-4343-8ba4-294335045946"
     },
     "/serie/den-store-juniorbagedyst_243244": {
@@ -8794,7 +8794,7 @@
     },
     "/serie/morgenandagten_429428": {
       "title": "Morgenandagten",
-      "latest": "2026-12-22T07:05:00+00:00",
+      "latest": "2026-12-23T07:05:00+00:00",
       "latest_title": "Morgenandagten",
       "id": "9381f00c-0fd3-4cbf-9acc-3ecc4396f81a"
     },
@@ -12202,7 +12202,7 @@
     },
     "/serie/tegnnyt_18985": {
       "title": "TegnNyt",
-      "latest": "2026-12-22T16:00:00+00:00",
+      "latest": "2026-12-23T16:00:00+00:00",
       "latest_title": "TegnNyt",
       "id": "84e66c50-0e61-4efe-a878-3951e6b354d1"
     },
@@ -12688,8 +12688,8 @@
     },
     "/serie/tva_358871": {
       "title": "TVA",
-      "latest": "2026-12-22T20:00:00+00:00",
-      "latest_title": "TVA: 37-årig sigtet for hærværk mod fiskefartøjer",
+      "latest": "2026-12-23T20:00:00+00:00",
+      "latest_title": "TVA: Ekspert om nedskydning: Finske myndigheder ved mere, end de fortæller",
       "id": "67fee48a-5088-4298-b1b6-ea0f076411ec"
     },
     "/serie/tvaers-gennem-canada_628342": {
@@ -13552,7 +13552,7 @@
     },
     "/serie/vores-vejr_7104": {
       "title": "Vores Vejr",
-      "latest": "2026-12-22T17:50:00+00:00",
+      "latest": "2026-12-23T17:50:00+00:00",
       "latest_title": "Vores Vejr",
       "id": "f15266fb-8b73-4756-b1c1-bb7b40ef159d"
     },
