@@ -72,6 +72,12 @@ SHOWS = [
 # Every show in the built-in SHOWS list is also pinned when running --recent.
 PINNED_SLUGS = {show["slug"] for show in SHOWS}
 
+SHOW_GROUPS = [
+    ("recent", "Netop tilføjet"),
+    ("active", "Senest opdateret"),
+    ("pinned", "Faste serier"),
+]
+
 
 # --------------------------------------------------------------------------
 # Auth: one-time browser login (if needed) -> OIDC refresh -> API token exchange
@@ -683,7 +689,10 @@ def find_recent_day_shows(token, recent_days, batch_size):
             "recent": False,
         })
     selected.sort(key=lambda show: show["latest"], reverse=True)
-    return [{"slug": show["slug"], "path": show["path"], "recent": False} for show in selected]
+    return [
+        {"slug": show["slug"], "path": show["path"], "recent": False, "group": "active"}
+        for show in selected
+    ]
 
 
 def manifest_ok(url):
@@ -996,6 +1005,7 @@ def build_feed(show, token, latest_seasons, output_dir, verify_streams=False, fu
         "count": len(sorted_items),
         "image": channel_image,
         "recent": bool(show.get("recent")),
+        "group": show.get("group") or ("recent" if show.get("recent") else "pinned"),
         "latest": latest,
         "latest_title": latest_title,
     }
@@ -1018,7 +1028,7 @@ def write_index(feeds, output_dir):
         f"kl. {local.strftime('%H:%M')} ({tz_note})"
     )
 
-    rows = []
+    group_rows = {key: [] for key, _ in SHOW_GROUPS}
     for f in feeds:
         slug = escape(f["slug"])
         title = escape(f["title"])
@@ -1036,7 +1046,10 @@ def write_index(feeds, output_dir):
             if f.get("recent")
             else ""
         )
-        rows.append(
+        group = f.get("group") or ("recent" if f.get("recent") else "pinned")
+        if group not in group_rows:
+            group = "pinned"
+        group_rows[group].append(
             f"""      <tr>
         <td class="cover-cell">{cover}</td>
         <td class="name"><div class="name-line"><button class="fav" type="button" data-slug="{slug}" aria-pressed="false" aria-label="Favorit" title="Favorit">☆</button><a class="show-link" href="#{slug}" data-slug="{slug}" data-title="{title_attr}">{title}</a>{badge}</div><div class="desc">{desc}</div></td>
@@ -1045,13 +1058,18 @@ def write_index(feeds, output_dir):
       </tr>"""
         )
 
-    html = render_shows_page(rows, updated_label)
+    groups = [
+        (key, label, group_rows[key])
+        for key, label in SHOW_GROUPS
+        if group_rows[key]
+    ]
+    html = render_shows_page(groups, updated_label)
     (output_dir / "shows.html").write_text(html, encoding="utf-8")
     write_watch_page(output_dir)
     write_landing_page(output_dir)
 
 
-def render_shows_page(rows, updated_label):
+def render_shows_page(groups, updated_label):
     template = """<!doctype html>
 <html lang="da">
 <head>
@@ -1073,9 +1091,12 @@ def render_shows_page(rows, updated_label):
     .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
     table { width: 100%; border-collapse: collapse; }
     td { padding: .9rem 1rem; border-top: 1px solid var(--line); vertical-align: middle; }
-    #list-view tbody tr { cursor: pointer; }
-    #list-view tbody tr:hover { background: var(--soft); }
+    #list-view tbody tr:not(.group-row) { cursor: pointer; }
+    #list-view tbody tr:not(.group-row):hover { background: var(--soft); }
     tr:first-child td { border-top: 0; }
+    .group-row th { padding: .7rem 1rem .55rem; text-align: left; font-size: .78rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); background: var(--soft); border-top: 1px solid var(--line); }
+    .group-row:first-child th { border-top: 0; }
+    .group-row + tr td { border-top: 0; }
     .cover { width: 72px; height: 40px; object-fit: cover; border-radius: 6px; background: var(--line); display: block; }
     .cover.placeholder { display: inline-block; }
     td.cover-cell { width: 72px; padding-right: 0; }
@@ -1134,9 +1155,7 @@ def render_shows_page(rows, updated_label):
     <p class="updated">Sidst opdateret: __UPDATED__</p>
     <div class="panel">
       <table>
-        <tbody>
-__ROWS__
-        </tbody>
+__GROUPS__
       </table>
     </div>
   </header>
@@ -1208,23 +1227,23 @@ __ROWS__
   }
 
   function sortShows() {
-    var tbody = document.querySelector('#list-view tbody');
-    if (!tbody) return;
-    var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
-    rows.forEach(function (row, idx) {
-      if (!row.dataset.order) row.dataset.order = String(idx);
+    document.querySelectorAll('#list-view tbody').forEach(function (tbody) {
+      var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr:not(.group-row)'));
+      rows.forEach(function (row, idx) {
+        if (!row.dataset.order) row.dataset.order = String(idx);
+      });
+      rows.sort(function (a, b) {
+        var fa = a.querySelector('.fav');
+        var fb = b.querySelector('.fav');
+        var ia = fa ? favorites.indexOf(fa.dataset.slug) : -1;
+        var ib = fb ? favorites.indexOf(fb.dataset.slug) : -1;
+        if (ia === -1 && ib === -1) return Number(a.dataset.order) - Number(b.dataset.order);
+        if (ia === -1) return 1;
+        if (ib === -1) return -1;
+        return ia - ib;
+      });
+      rows.forEach(function (row) { tbody.appendChild(row); });
     });
-    rows.sort(function (a, b) {
-      var fa = a.querySelector('.fav');
-      var fb = b.querySelector('.fav');
-      var ia = fa ? favorites.indexOf(fa.dataset.slug) : -1;
-      var ib = fb ? favorites.indexOf(fb.dataset.slug) : -1;
-      if (ia === -1 && ib === -1) return Number(a.dataset.order) - Number(b.dataset.order);
-      if (ia === -1) return 1;
-      if (ib === -1) return -1;
-      return ia - ib;
-    });
-    rows.forEach(function (row) { tbody.appendChild(row); });
   }
 
   function toggleFavorite(slug) {
@@ -1441,7 +1460,7 @@ __ROWS__
       if (btn.dataset.slug) toggleFavorite(btn.dataset.slug);
     });
   });
-  document.querySelectorAll('#list-view tbody tr').forEach(function (row) {
+  document.querySelectorAll('#list-view tbody tr:not(.group-row)').forEach(function (row) {
     row.addEventListener('click', function (event) {
       if (event.target.closest && event.target.closest('a, button')) return;
       if (window.getSelection && window.getSelection().toString()) return;
@@ -1467,7 +1486,67 @@ __ROWS__
 </body>
 </html>
 """
-    return template.replace("__ROWS__", "\n".join(rows)).replace("__UPDATED__", escape(updated_label))
+    blocks = []
+    for key, label, rows in groups:
+        rows_html = "\n".join(rows)
+        blocks.append(
+            f'      <tbody data-group="{escape(key)}">\n'
+            f'        <tr class="group-row"><th colspan="4">{escape(label)}</th></tr>\n'
+            f"{rows_html}\n"
+            "      </tbody>"
+        )
+    return (
+        template.replace("__GROUPS__", "\n".join(blocks))
+        .replace("__UPDATED__", escape(updated_label))
+    )
+
+
+def parse_published_groups(existing_shows):
+    labels = dict(SHOW_GROUPS)
+    grouped = {key: [] for key, _ in SHOW_GROUPS}
+    if "<tbody data-group=" in existing_shows:
+        for match in re.finditer(
+            r'<tbody data-group="([^"]+)">(.*?)</tbody>', existing_shows, re.S
+        ):
+            key = unescape(match.group(1))
+            inner = re.sub(
+                r'<tr class="group-row">.*?</tr>', "", match.group(2), count=1, flags=re.S
+            ).strip()
+            if key not in grouped or not inner:
+                continue
+            grouped[key].append(inner)
+    else:
+        rows_match = re.search(r"<tbody>(.*?)</tbody>", existing_shows, re.S)
+        if not rows_match:
+            raise RuntimeError("Could not parse the published shows.html")
+        now = datetime.now(timezone.utc)
+        cutoff = now - timedelta(days=30)
+        max_allowed = now + timedelta(days=1)
+        active_latest = {}
+        for path, info in load_shows_index().get("shows", {}).items():
+            latest = parse_date((info or {}).get("latest"))
+            if latest and cutoff <= latest <= max_allowed:
+                active_latest[slug_from_show_path(path)] = latest
+        active_rows = []
+        epoch = datetime(1970, 1, 1, tzinfo=timezone.utc)
+        for order, block in enumerate(
+            re.findall(r"<tr>.*?</tr>", rows_match.group(1), re.S)
+        ):
+            slug_match = re.search(r'data-slug="([^"]+)"', block)
+            slug = unescape(slug_match.group(1)) if slug_match else ""
+            if "badge-recent" in block:
+                grouped["recent"].append(block)
+            elif slug in active_latest:
+                active_rows.append((active_latest[slug], -order, block))
+            else:
+                grouped["pinned"].append(block)
+        active_rows.sort(key=lambda item: (item[0], item[1]), reverse=True)
+        grouped["active"] = [block for _, _, block in active_rows]
+    return [
+        (key, labels[key], grouped[key])
+        for key, _ in SHOW_GROUPS
+        if grouped[key]
+    ]
 
 
 def rebuild_static_site(output_dir):
@@ -1475,14 +1554,13 @@ def rebuild_static_site(output_dir):
     output_dir.mkdir(parents=True, exist_ok=True)
     with urllib.request.urlopen(f"{base}/shows.html", timeout=30) as res:
         existing_shows = res.read().decode("utf-8")
-    rows_match = re.search(r"<tbody>(.*?)</tbody>", existing_shows, re.S)
     updated_match = re.search(
         r'<p class="updated">Sidst opdateret: (.*?)</p>', existing_shows, re.S
     )
-    if not rows_match or not updated_match:
+    if not updated_match:
         raise RuntimeError("Could not parse the published shows.html")
-    rows_html = rows_match.group(1).strip()
     updated_html = updated_match.group(1)
+    groups = parse_published_groups(existing_shows)
     feed_paths = sorted(set(re.findall(r'href="([^"]+/feed\.xml)"', existing_shows)))
 
     def download_feed(path):
@@ -1494,7 +1572,7 @@ def rebuild_static_site(output_dir):
     with ThreadPoolExecutor(max_workers=8) as pool:
         list(pool.map(download_feed, feed_paths))
 
-    html = render_shows_page([rows_html], unescape(updated_html))
+    html = render_shows_page(groups, unescape(updated_html))
     (output_dir / "shows.html").write_text(html, encoding="utf-8")
     write_watch_page(output_dir)
     write_landing_page(output_dir)
