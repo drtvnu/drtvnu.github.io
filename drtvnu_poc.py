@@ -1893,6 +1893,7 @@ def write_watch_page(output_dir):
     .live-now-label { color: var(--accent); }
     .live-title { font-weight: 650; }
     .live-time { color: var(--muted); font-size: .82rem; white-space: nowrap; }
+    .live-desc { color: var(--muted); font-size: .85rem; line-height: 1.45; margin: .35rem 0 0; white-space: pre-line; }
     .live-progress-row { display: flex; align-items: center; gap: .6rem; margin-top: .45rem; }
     .live-progress { flex: 1; height: 4px; background: var(--soft); border-radius: 999px; overflow: hidden; pointer-events: none; }
     .live-progress-fill { height: 100%; width: 0; background: var(--accent); border-radius: inherit; }
@@ -1940,6 +1941,7 @@ def write_watch_page(output_dir):
         <span class="live-title" id="live-now-title"></span>
         <span class="live-time" id="live-now-time"></span>
       </div>
+      <p class="live-desc" id="live-now-desc" hidden></p>
       <div class="live-progress-row" id="live-progress-row">
         <div class="live-progress" id="live-progress" role="progressbar" aria-label="Programfremskridt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
           <div class="live-progress-fill" id="live-progress-fill"></div>
@@ -1981,6 +1983,7 @@ def write_watch_page(output_dir):
   var liveGuide = document.getElementById('live-guide');
   var liveNowTitle = document.getElementById('live-now-title');
   var liveNowTime = document.getElementById('live-now-time');
+  var liveNowDesc = document.getElementById('live-now-desc');
   var liveProgressRow = document.getElementById('live-progress-row');
   var liveProgress = document.getElementById('live-progress');
   var liveProgressFill = document.getElementById('live-progress-fill');
@@ -2252,6 +2255,14 @@ def write_watch_page(output_dir):
     if (current && current.item && current.item.title) {
       liveNowTitle.textContent = current.item.title;
       liveNowTime.textContent = formatLiveRange(current);
+      var descText = current.item.description || current.item.shortDescription || '';
+      descText = descText.trim();
+      if (descText && descText.toLowerCase() !== 'ingen beskrivelse') {
+        liveNowDesc.textContent = descText;
+        liveNowDesc.hidden = false;
+      } else {
+        liveNowDesc.hidden = true;
+      }
       var startMs = Date.parse(current.startDate);
       var endMs = Date.parse(current.endDate);
       var total = endMs - startMs;
@@ -2272,6 +2283,7 @@ def write_watch_page(output_dir):
     } else {
       liveNowTitle.textContent = 'Programinformation mangler';
       liveNowTime.textContent = '';
+      liveNowDesc.hidden = true;
       liveProgressRow.hidden = true;
     }
     if (next && next.item && next.item.title) {
