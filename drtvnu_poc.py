@@ -73,7 +73,19 @@ SHOWS = [
 # Every show in the built-in SHOWS list is also pinned when running --recent.
 PINNED_SLUGS = {show["slug"] for show in SHOWS}
 
+LIVE_CHANNELS = [
+    {"slug": "dr1", "title": "DR1", "channel_id": "c01"},
+    {"slug": "dr2", "title": "DR2", "channel_id": "c02"},
+    {"slug": "dr3", "title": "DR3", "channel_id": "c03"},
+    {"slug": "dr-ramasjang", "title": "DR Ramasjang", "channel_id": "c04"},
+    {"slug": "dr-ultra", "title": "DR Ultra", "channel_id": "c05"},
+    {"slug": "dr-minisjang", "title": "DR Minisjang", "channel_id": "c06"},
+    {"slug": "drtv-ekstra", "title": "DRTV Ekstra", "channel_id": "c08"},
+    {"slug": "drtv-live", "title": "DRTV Live", "channel_id": "c09"},
+]
+
 SHOW_GROUPS = [
+    ("live", "Live"),
     ("recent", "Netop tilføjet"),
     ("active", "Senest opdateret"),
     ("pinned", "Faste serier"),
@@ -729,6 +741,41 @@ def fetch_stream(token, item_id, verify=False):
     return None
 
 
+def fetch_live_stream(token, channel_id, verify=False):
+    query = common_query()
+    query.update({"delivery": "stream", "resolution": "HD-1080", "formats": "hls"})
+    data = http_json(
+        f"{API_BASE}/channels/{channel_id}/liveStreams?{urllib.parse.urlencode(query)}",
+        headers=api_headers(token),
+    )
+    candidates = []
+    seen_urls = set()
+
+    def collect(obj):
+        if isinstance(obj, dict):
+            url = obj.get("url") or obj.get("link") or obj.get("uri") or obj.get("href")
+            if isinstance(url, str) and ".m3u8" in url and url not in seen_urls:
+                seen_urls.add(url)
+                candidates.append(obj)
+            for value in obj.values():
+                collect(value)
+        elif isinstance(obj, list):
+            for value in obj:
+                collect(value)
+        elif isinstance(obj, str) and ".m3u8" in obj and obj not in seen_urls:
+            seen_urls.add(obj)
+            candidates.append({"url": obj})
+
+    collect(data)
+    candidates.sort(
+        key=lambda stream: 0 if stream.get("accessService") == "StandardVideo" else 1
+    )
+    for stream in candidates:
+        if not verify or manifest_ok(stream["url"]):
+            return stream
+    return None
+
+
 # --------------------------------------------------------------------------
 # Feed generation
 # --------------------------------------------------------------------------
@@ -1012,6 +1059,64 @@ def build_feed(show, token, latest_seasons, output_dir, verify_streams=False, fu
     }
 
 
+def build_live_feed(channel, token, output_dir, verify_streams=False):
+    slug = channel["slug"]
+    title = channel["title"]
+    stream = fetch_live_stream(token, channel["channel_id"], verify=verify_streams)
+    if not stream:
+        raise RuntimeError(f"no live stream for {title}")
+    stream_url = stream["url"]
+    description = f"Direkte TV fra {title}."
+    guid = f"{slug}-live"
+    item_title = f"{title}: Live"
+    link = (
+        f"{SITE_BASE}/watch.html?show={urllib.parse.quote(slug)}"
+        f"&episode={urllib.parse.quote(guid)}"
+    )
+    channel_link = f"{SITE_BASE}/shows.html#{urllib.parse.quote(slug)}"
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" '
+        'xmlns:media="http://search.yahoo.com/mrss/" '
+        'xmlns:atom="http://www.w3.org/2005/Atom">',
+        "  <channel>",
+        f"    <title>{escape(title)}</title>",
+        f"    <link>{escape(channel_link)}</link>",
+        f"    <description>{escape(description)}</description>",
+        "    <language>da</language>",
+        "    <itunes:author>DR</itunes:author>",
+        "    <itunes:explicit>false</itunes:explicit>",
+        '    <itunes:category text="TV &amp; Film"/>',
+        "    <item>",
+        f"      <title>{escape(item_title)}</title>",
+        f'      <guid isPermaLink="false">{escape(guid)}</guid>',
+        f"      <link>{escape(link)}</link>",
+        f"      <description>{escape(description)}</description>",
+        f'      <enclosure url="{escape(stream_url)}" type="application/vnd.apple.mpegurl" length="0"/>',
+        f'      <media:content url="{escape(stream_url)}" type="video/hls" medium="video"/>',
+        "    </item>",
+        "  </channel>",
+        "</rss>",
+        "",
+    ]
+    feed_dir = output_dir / slug
+    feed_dir.mkdir(parents=True, exist_ok=True)
+    (feed_dir / "feed.xml").write_text("\n".join(lines), encoding="utf-8")
+    print(f"{slug}: live stream -> {feed_dir / 'feed.xml'}")
+    return {
+        "slug": slug,
+        "title": title,
+        "description": description,
+        "count": 1,
+        "count_label": "Live",
+        "image": "",
+        "recent": False,
+        "group": "live",
+        "latest": None,
+        "latest_title": None,
+    }
+
+
 def write_index(feeds, output_dir):
     now = datetime.now(timezone.utc)
     try:
@@ -1050,11 +1155,12 @@ def write_index(feeds, output_dir):
         group = f.get("group") or ("recent" if f.get("recent") else "pinned")
         if group not in group_rows:
             group = "pinned"
+        count_label = f.get("count_label") or f'{f["count"]} afsnit'
         group_rows[group].append(
             f"""      <tr>
         <td class="cover-cell">{cover}</td>
         <td class="name"><div class="name-line"><button class="fav" type="button" data-slug="{slug}" aria-pressed="false" aria-label="Favorit" title="Favorit">☆</button><a class="show-link" href="#{slug}" data-slug="{slug}" data-title="{title_attr}">{title}</a>{badge}</div><div class="desc">{desc}</div></td>
-        <td class="count">{f["count"]} afsnit</td>
+        <td class="count">{escape(count_label)}</td>
         <td class="actions"><button class="copy" data-url="{escape(feed_url)}">Kopiér feed-URL</button> <a class="button" href="{slug}/feed.xml">RSS</a></td>
       </tr>"""
         )
@@ -2286,7 +2392,30 @@ def main():
             entry["latest"] = latest
             entry["latest_title"] = latest_title
         save_shows_index(index)
+    live_feeds_by_slug = {}
+    with ThreadPoolExecutor(max_workers=SHOW_WORKERS) as pool:
+        futures = {
+            pool.submit(
+                build_live_feed,
+                channel,
+                token,
+                args.output_dir,
+                args.verify_streams,
+            ): channel
+            for channel in LIVE_CHANNELS
+        }
+        for future in as_completed(futures):
+            channel = futures[future]
+            try:
+                live_feeds_by_slug[channel["slug"]] = future.result()
+            except Exception as e:
+                print(f"FAILED live {channel['slug']}: {e}", file=sys.stderr)
     feeds = [feeds_by_slug[s["slug"]] for s in shows if s["slug"] in feeds_by_slug]
+    feeds += [
+        live_feeds_by_slug[channel["slug"]]
+        for channel in LIVE_CHANNELS
+        if channel["slug"] in live_feeds_by_slug
+    ]
     write_index(feeds, args.output_dir)
 
 
