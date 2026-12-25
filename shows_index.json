@@ -1,6 +1,6 @@
 {
-  "batch_offset": 1300,
-  "updated_at": "2026-12-25T21:28:42Z",
+  "batch_offset": 1400,
+  "updated_at": "2026-12-25T21:38:12Z",
   "shows": {
     "/serie/10-aar-senere_580994": {
       "title": "10 år senere",
@@ -8062,8 +8062,8 @@
     },
     "/serie/max-pinlig_296793": {
       "title": "Max Pinlig",
-      "latest": "2007-03-09T16:00:05+00:00",
-      "latest_title": "Max Pinlig: Single Malt og Dobbelt Date",
+      "latest": "2008-03-22T18:32:56+00:00",
+      "latest_title": "Max Pinlig: Alle alene i verden",
       "id": "5946df07-36ee-4c3d-bfdc-69e72b33baaf"
     },
     "/serie/maximillians-skyld_6825": {
