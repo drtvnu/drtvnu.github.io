@@ -1094,6 +1094,7 @@ def render_shows_page(rows, updated_label):
     .actions { white-space: nowrap; text-align: right; }
     .button, button { font: inherit; font-size: .8rem; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 7px; padding: .35rem .65rem; cursor: pointer; text-decoration: none; display: inline-block; }
     .button:hover, button:hover { border-color: var(--accent); color: var(--accent); }
+    .button:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .show-header { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.25rem; flex-wrap: wrap; }
     .show-header .button { flex: 0 0 auto; }
     .show-heading { flex: 1; min-width: 240px; }
@@ -1569,8 +1570,10 @@ def write_watch_page(output_dir):
     .meta { color: var(--muted); font-size: .85rem; margin: 0 0 1rem; }
     .video-wrap { background: #000; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 2px rgba(0, 0, 0, .08); }
     .video-wrap video { display: block; width: 100%; max-height: 75vh; aspect-ratio: 16 / 9; background: #000; }
+    .video-wrap video:focus { outline: none; }
     .button, button { font: inherit; font-size: .85rem; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 7px; padding: .42rem .75rem; cursor: pointer; text-decoration: none; display: inline-block; }
     .button:hover, button:hover { border-color: var(--accent); color: var(--accent); }
+    .button:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .desc { color: var(--muted); font-size: .92rem; white-space: pre-line; margin-top: 1rem; }
     .error { color: var(--accent); margin-top: 1rem; }
     .shortcuts { color: var(--muted); font-size: .82rem; margin-top: 2rem; }
@@ -1593,7 +1596,7 @@ def write_watch_page(output_dir):
       <h1 id="title"></h1>
       <p id="meta" class="meta"></p>
     </div>
-    <div class="video-wrap"><video id="player" controls playsinline preload="metadata"></video></div>
+    <div class="video-wrap"><video id="player" controls playsinline preload="metadata" tabindex="-1"></video></div>
     <p id="desc" class="desc"></p>
     <p id="error" class="error" hidden></p>
   </article>
