@@ -1139,6 +1139,9 @@ def render_shows_page(groups, updated_label):
     .ep-desc { color: var(--muted); font-size: .85rem; margin-top: .2rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .ep-play { color: var(--accent); font-size: 1.35rem; flex: 0 0 auto; padding-left: .25rem; }
     footer { margin-top: 1.5rem; color: var(--muted); font-size: .85rem; }
+    footer details { margin-top: .75rem; }
+    footer summary { cursor: pointer; font-size: .8rem; opacity: .8; }
+    footer details p { margin-top: .35rem; }
     footer code { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: .1rem .35rem; }
     footer a { color: var(--accent); }
     @media (max-width: 640px) {
@@ -1190,7 +1193,10 @@ __GROUPS__
   <footer>
     <p>Kopiér en feed-URL og indsæt den i din podcast-app. Videoafspilning kræver en klient med HLS-understøttelse (fx RSS Guard, VLC, mpv eller Kodi).</p>
     <p>Streamene er kodekeret som <strong>H.264 (AVC) video og AAC-lyd</strong> i en HLS-container (<code>.m3u8</code>), så afspilleren skal understøtte H.264/AAC over HLS. På Arch/Linux kræver VLC fx pakken <code>vlc-plugin-ffmpeg</code> for at kunne afspille H.264.</p>
-    <p>Genveje i afspilleren: <code>mellemrum</code>/<code>k</code> afspil/pause, <code>m</code> lyd fra/til, <code>f</code> fuldskærm, <code>j</code>/<code>l</code> −/+ 10 sek., <code>←</code>/<code>→</code> −/+ 5 sek., <code>↑</code>/<code>↓</code> lydstyrke, <code>0</code>–<code>9</code> hop til procent, <code>Home</code>/<code>End</code> start/slut.</p>
+    <details>
+      <summary>Tastaturgenveje</summary>
+      <p>Genveje i afspilleren: <code>mellemrum</code>/<code>k</code> afspil/pause, <code>m</code> lyd fra/til, <code>f</code> fuldskærm, <code>j</code>/<code>l</code> −/+ 10 sek., <code>←</code>/<code>→</code> −/+ 5 sek., <code>↑</code>/<code>↓</code> lydstyrke, <code>0</code>–<code>9</code> hop til procent, <code>Home</code>/<code>End</code> start/slut.</p>
+    </details>
     <p>Kildekode og feeds: <a href="https://github.com/drtvnu/drtvnu.github.io">github.com/drtvnu/drtvnu.github.io</a></p>
   </footer>
 </main>
@@ -1732,6 +1738,9 @@ def write_watch_page(output_dir):
     .desc { color: var(--muted); font-size: .92rem; white-space: pre-line; margin-top: 1rem; }
     .error { color: var(--accent); margin-top: 1rem; }
     .shortcuts { color: var(--muted); font-size: .82rem; margin-top: 2rem; }
+    .shortcuts summary { cursor: pointer; font-size: .8rem; opacity: .8; }
+    .shortcuts[open] summary { margin-bottom: .35rem; }
+    .shortcuts p { margin: 0; }
     .shortcuts code { background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: .1rem .35rem; }
     .status { color: var(--muted); padding: 1.5rem 0; }
     @media (max-width: 640px) {
@@ -1764,7 +1773,10 @@ def write_watch_page(output_dir):
     <p id="error" class="error" hidden></p>
   </article>
   <footer class="shortcuts">
-    <p>Genveje: <code>mellemrum</code>/<code>k</code> afspil/pause, <code>m</code> lyd fra/til, <code>f</code> fuldskærm, <code>j</code>/<code>l</code> −/+ 10 sek., <code>←</code>/<code>→</code> −/+ 5 sek., <code>↑</code>/<code>↓</code> lydstyrke, <code>0</code>–<code>9</code> hop til procent, <code>Home</code>/<code>End</code> start/slut.</p>
+    <details>
+      <summary>Tastaturgenveje</summary>
+      <p>Genveje: <code>mellemrum</code>/<code>k</code> afspil/pause, <code>m</code> lyd fra/til, <code>f</code> fuldskærm, <code>j</code>/<code>l</code> −/+ 10 sek., <code>←</code>/<code>→</code> −/+ 5 sek., <code>↑</code>/<code>↓</code> lydstyrke, <code>0</code>–<code>9</code> hop til procent, <code>Home</code>/<code>End</code> start/slut.</p>
+    </details>
   </footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
