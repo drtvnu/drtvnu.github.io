@@ -59,7 +59,7 @@ picks all unique shows currently present in DRTV's 50-item "Netop tilføjet"
 list, all shows whose latest episode is within the last 30 days (using the
 persistent `shows_index.json`, refreshed 100 shows per run in a round-robin;
 the full DR catalog itself is only re-listed weekly),
-plus every show in the built-in `SHOWS` list (all 16 are pinned via
+plus every show in the built-in `SHOWS` list (all 17 are pinned via
 `PINNED_SLUGS`, including Frank & Kastaniegaarden, TVA, Horisont, Kommissionen
 and Bluey). All seasons are included by default (`--latest-seasons 0`). For a
 fixed list without recent discovery, edit `SHOWS` in `drtvnu_poc.py` and run

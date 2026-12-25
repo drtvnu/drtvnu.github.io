@@ -65,6 +65,7 @@ SHOWS = [
     {"slug": "horisont", "path": "/serie/horisont_7181"},
     {"slug": "kommissionen", "path": "/serie/kommissionen_589959"},
     {"slug": "bluey", "path": "/serie/bluey_227278"},
+    {"slug": "bamses-julerejse", "path": "/serie/bamses-julerejse_626570"},
 ]
 
 # Every show in the built-in SHOWS list is also pinned when running --recent.
