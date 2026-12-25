@@ -469,6 +469,13 @@ def discover_live_channels(token):
         if not channel_id or not slug or slug in seen_slugs:
             continue
         custom = item.get("customFields") or {}
+        stream_url = (
+            custom.get("hlsURL")
+            or custom.get("hlsWithSubtitlesURL")
+            or custom.get("hlsURLEu")
+        )
+        if not isinstance(stream_url, str) or ".m3u8" not in stream_url:
+            continue
         title = (
             custom.get("BrandingChannelDisplayName")
             or item.get("title")
@@ -478,8 +485,10 @@ def discover_live_channels(token):
         description = (
             item.get("shortDescription")
             or item.get("description")
-            or f"Direkte TV fra {title}."
+            or ""
         )
+        if not description or description.strip().lower() == "ingen beskrivelse":
+            description = f"Direkte TV fra {title}."
         images = item.get("images") or {}
         image = images.get("tile") or images.get("wallpaper") or ""
         seen_slugs.add(slug)
@@ -488,6 +497,7 @@ def discover_live_channels(token):
                 "slug": slug,
                 "title": title,
                 "channel_id": channel_id,
+                "stream_url": stream_url,
                 "description": description,
                 "image": image,
             }
@@ -771,41 +781,6 @@ def fetch_stream(token, item_id, verify=False):
     streams = [s for s in streams if s.get("url")]
     streams.sort(key=lambda s: 0 if s.get("accessService") == "StandardVideo" else 1)
     for stream in streams:
-        if not verify or manifest_ok(stream["url"]):
-            return stream
-    return None
-
-
-def fetch_live_stream(token, channel_id, verify=False):
-    query = common_query()
-    query.update({"delivery": "stream", "resolution": "HD-1080", "formats": "hls"})
-    data = http_json(
-        f"{API_BASE}/channels/{channel_id}/liveStreams?{urllib.parse.urlencode(query)}",
-        headers=api_headers(token),
-    )
-    candidates = []
-    seen_urls = set()
-
-    def collect(obj):
-        if isinstance(obj, dict):
-            url = obj.get("url") or obj.get("link") or obj.get("uri") or obj.get("href")
-            if isinstance(url, str) and ".m3u8" in url and url not in seen_urls:
-                seen_urls.add(url)
-                candidates.append(obj)
-            for value in obj.values():
-                collect(value)
-        elif isinstance(obj, list):
-            for value in obj:
-                collect(value)
-        elif isinstance(obj, str) and ".m3u8" in obj and obj not in seen_urls:
-            seen_urls.add(obj)
-            candidates.append({"url": obj})
-
-    collect(data)
-    candidates.sort(
-        key=lambda stream: 0 if stream.get("accessService") == "StandardVideo" else 1
-    )
-    for stream in candidates:
         if not verify or manifest_ok(stream["url"]):
             return stream
     return None
@@ -1097,10 +1072,11 @@ def build_feed(show, token, latest_seasons, output_dir, verify_streams=False, fu
 def build_live_feed(channel, token, output_dir, verify_streams=False):
     slug = channel["slug"]
     title = channel["title"]
-    stream = fetch_live_stream(token, channel["channel_id"], verify=verify_streams)
-    if not stream:
+    stream_url = channel.get("stream_url") or ""
+    if not stream_url:
         raise RuntimeError(f"no live stream for {title}")
-    stream_url = stream["url"]
+    if verify_streams and not manifest_ok(stream_url):
+        raise RuntimeError(f"live stream is not available for {title}")
     description = channel.get("description") or f"Direkte TV fra {title}."
     channel_image = channel.get("image") or ""
     guid = f"{slug}-live"
