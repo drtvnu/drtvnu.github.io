@@ -16,7 +16,7 @@ Actions and GitHub Pages.
   list (`RECENT_LIST_ID` in `drtvnu_poc.py`), all shows whose latest episode is
   within 30 days (from persistent `shows_index.json`, refreshed 100 shows per
   run; the full catalog is refreshed weekly), plus every show in the built-in
-  `SHOWS` list (17 shows, all pinned via
+  `SHOWS` list (18 shows, all pinned via
   `PINNED_SLUGS`, including Frank & Kastaniegaarden, TVA, Horisont, Kommissionen
   and Bluey). The built-in `SHOWS` list is also the fallback when running
   without `--recent`/`--recent-days`. All seasons are included by default
