@@ -1763,11 +1763,23 @@ def write_watch_page(output_dir):
     }
   }
 
+  video.addEventListener('pointerup', function () {
+    setTimeout(function () {
+      if (document.activeElement === video) video.blur();
+    }, 0);
+  });
+
   window.addEventListener('keydown', function (event) {
     if (watchEl.hidden || event.ctrlKey || event.metaKey || event.altKey) return;
     var tag = (event.target && event.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea') return;
     var key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+    if (key === 'Tab' && (document.activeElement === video || event.target === video)) {
+      event.preventDefault();
+      video.blur();
+      backLink.focus();
+      return;
+    }
     var isSpace = key === ' ' || key === 'Spacebar' || event.code === 'Space';
     if (isSpace) {
       event.preventDefault();
