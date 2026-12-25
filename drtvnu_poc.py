@@ -1150,7 +1150,7 @@ __ROWS__
   <footer>
     <p>Kopiér en feed-URL og indsæt den i din podcast-app. Videoafspilning kræver en klient med HLS-understøttelse (fx RSS Guard, VLC, mpv eller Kodi).</p>
     <p>Streamene er kodekeret som <strong>H.264 (AVC) video og AAC-lyd</strong> i en HLS-container (<code>.m3u8</code>), så afspilleren skal understøtte H.264/AAC over HLS. På Arch/Linux kræver VLC fx pakken <code>vlc-plugin-ffmpeg</code> for at kunne afspille H.264.</p>
-    <p>Genveje i afspilleren: <code>mellemrum</code> afspil/pause, <code>m</code> lyd fra/til, <code>f</code> fuldskærm, <code>j</code>/<code>l</code> −/+ 10 sek., <code>←</code>/<code>→</code> −/+ 5 sek., <code>↑</code>/<code>↓</code> lydstyrke, <code>c</code> undertekster.</p>
+    <p>Genveje i afspilleren: <code>mellemrum</code> afspil/pause, <code>m</code> lyd fra/til, <code>f</code> fuldskærm, <code>j</code>/<code>l</code> −/+ 10 sek., <code>←</code>/<code>→</code> −/+ 5 sek., <code>↑</code>/<code>↓</code> lydstyrke.</p>
     <p>Kildekode og feeds: <a href="https://github.com/drtvnu/drtvnu.github.io">github.com/drtvnu/drtvnu.github.io</a></p>
   </footer>
 </main>
@@ -1563,7 +1563,7 @@ def write_watch_page(output_dir):
     <p id="error" class="error" hidden></p>
   </article>
   <footer class="shortcuts">
-    <p>Genveje: <code>mellemrum</code> afspil/pause, <code>m</code> lyd fra/til, <code>f</code> fuldskærm, <code>j</code>/<code>l</code> −/+ 10 sek., <code>←</code>/<code>→</code> −/+ 5 sek., <code>↑</code>/<code>↓</code> lydstyrke, <code>c</code> undertekster.</p>
+    <p>Genveje: <code>mellemrum</code> afspil/pause, <code>m</code> lyd fra/til, <code>f</code> fuldskærm, <code>j</code>/<code>l</code> −/+ 10 sek., <code>←</code>/<code>→</code> −/+ 5 sek., <code>↑</code>/<code>↓</code> lydstyrke.</p>
   </footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
@@ -1580,7 +1580,6 @@ def write_watch_page(output_dir):
   var descEl = document.getElementById('desc');
   var errorEl = document.getElementById('error');
   var video = document.getElementById('player');
-  var captionsOn = true;
   var currentHls = null;
   var lastPlayPauseToggle = 0;
 
@@ -1602,63 +1601,6 @@ def write_watch_page(output_dir):
     var d = new Date(value);
     if (isNaN(d.getTime())) return value;
     return d.toLocaleDateString('da-DK', { day: 'numeric', month: 'short', year: 'numeric' });
-  }
-
-  function isDanishLabel(label) {
-    var value = String(label || '').toLowerCase();
-    return value === 'dansk' || value.indexOf('dansk') !== -1 || value.indexOf('danish') !== -1;
-  }
-
-  function preferredSubtitleTrack() {
-    var tracks = (currentHls && currentHls.subtitleTracks) || [];
-    if (!tracks.length) return -1;
-    var i;
-    for (i = 0; i < tracks.length; i++) {
-      if (isDanishLabel(tracks[i].name || tracks[i].label)) return i;
-    }
-    for (i = 0; i < tracks.length; i++) {
-      var name = String(tracks[i].name || tracks[i].label || '').toLowerCase();
-      if (name.indexOf('fremmed') === -1) return i;
-    }
-    return 0;
-  }
-
-  function applyCaptions() {
-    if (currentHls) {
-      var tracks = currentHls.subtitleTracks || [];
-      if (tracks.length) {
-        if (captionsOn) {
-          var preferred = preferredSubtitleTrack();
-          currentHls.subtitleDisplay = true;
-          if (preferred !== -1 && currentHls.subtitleTrack !== preferred) {
-            currentHls.subtitleTrack = preferred;
-          }
-        } else {
-          currentHls.subtitleDisplay = false;
-          if (currentHls.subtitleTrack !== -1) currentHls.subtitleTrack = -1;
-        }
-      }
-    }
-    if (video.textTracks) {
-      var chosen = -1;
-      if (captionsOn) {
-        for (var i = 0; i < video.textTracks.length; i++) {
-          if (isDanishLabel(video.textTracks[i].label)) {
-            chosen = i;
-            break;
-          }
-        }
-        if (chosen === -1 && video.textTracks.length) chosen = 0;
-      }
-      for (var j = 0; j < video.textTracks.length; j++) {
-        video.textTracks[j].mode = j === chosen ? 'showing' : 'disabled';
-      }
-    }
-  }
-
-  function toggleCaptions() {
-    captionsOn = !captionsOn;
-    applyCaptions();
   }
 
   function toggleMute() {
@@ -1706,17 +1648,7 @@ def write_watch_page(output_dir):
     if (window.Hls && Hls.isSupported()) {
       currentHls = new Hls({ enableWorker: true });
       currentHls.on(Hls.Events.MANIFEST_PARSED, function () {
-        applyCaptions();
         video.play().catch(function () {});
-      });
-      currentHls.on(Hls.Events.SUBTITLE_TRACKS_UPDATED, function () {
-        applyCaptions();
-      });
-      currentHls.on(Hls.Events.SUBTITLE_TRACKS_CLEARED, function () {
-        applyCaptions();
-      });
-      currentHls.on(Hls.Events.MANIFEST_LOADED, function () {
-        applyCaptions();
       });
       currentHls.on(Hls.Events.ERROR, function (evt, data) {
         if (data && data.fatal) {
@@ -1729,7 +1661,6 @@ def write_watch_page(output_dir):
     } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
       video.src = url;
       video.play().catch(function () {});
-      video.addEventListener('loadedmetadata', applyCaptions, { once: true });
     } else {
       showError('Browseren understøtter ikke HLS-afspilning.');
     }
@@ -1806,7 +1737,7 @@ def write_watch_page(output_dir):
       if (!event.repeat) togglePlayPause();
       return;
     }
-    if (event.repeat && (key === 'm' || key === 'f' || key === 'c')) {
+    if (event.repeat && (key === 'm' || key === 'f')) {
       event.preventDefault();
       event.stopPropagation();
       return;
@@ -1827,8 +1758,6 @@ def write_watch_page(output_dir):
       seekBy(-5);
     } else if (key === 'ArrowRight') {
       seekBy(5);
-    } else if (key === 'c') {
-      toggleCaptions();
     } else {
       return;
     }
