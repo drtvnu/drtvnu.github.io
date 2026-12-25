@@ -464,7 +464,8 @@ def discover_live_channels(token):
         path = item.get("path") or ""
         if not path.startswith("/kanal/"):
             continue
-        channel_id = path.strip("/").split("/")[-1]
+        path_id = path.strip("/").split("/")[-1]
+        channel_id = item.get("id") or path_id
         slug = slug_from_show_path(path)
         if not channel_id or not slug or slug in seen_slugs:
             continue
@@ -1774,6 +1775,11 @@ def rebuild_static_site(output_dir):
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         list(pool.map(download_feed, feed_paths))
+    try:
+        with urllib.request.urlopen(f"{base}/live_channels.json", timeout=30) as res:
+            (output_dir / "live_channels.json").write_bytes(res.read())
+    except Exception:
+        pass
 
     html = render_shows_page(groups, unescape(updated_html))
     (output_dir / "shows.html").write_text(html, encoding="utf-8")
@@ -1858,6 +1864,13 @@ def write_watch_page(output_dir):
     .video-wrap { background: #000; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 2px rgba(0, 0, 0, .08); }
     .video-wrap video { display: block; width: 100%; max-height: 75vh; aspect-ratio: 16 / 9; background: #000; }
     .video-wrap video:focus { outline: none; }
+    .live-guide { margin-top: 1rem; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+    .live-row { display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap; }
+    .live-row + .live-row { margin-top: .4rem; padding-top: .4rem; border-top: 1px solid var(--line); }
+    .live-label { font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+    .live-now-label { color: var(--accent); }
+    .live-title { font-weight: 650; }
+    .live-time { color: var(--muted); font-size: .82rem; white-space: nowrap; }
     .button, button { font: inherit; font-size: .85rem; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 7px; padding: .42rem .75rem; cursor: pointer; text-decoration: none; display: inline-block; }
     .button:hover, button:hover { border-color: var(--accent); color: var(--accent); }
     .button:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -1895,6 +1908,18 @@ def write_watch_page(output_dir):
       <p id="meta" class="meta"></p>
     </div>
     <div class="video-wrap"><video id="player" controls playsinline preload="metadata" tabindex="-1"></video></div>
+    <div id="live-guide" class="live-guide" hidden>
+      <div class="live-row">
+        <span class="live-label live-now-label">Nu</span>
+        <span class="live-title" id="live-now-title"></span>
+        <span class="live-time" id="live-now-time"></span>
+      </div>
+      <div class="live-row" id="live-next-row">
+        <span class="live-label">Næste</span>
+        <span class="live-title" id="live-next-title"></span>
+        <span class="live-time" id="live-next-time"></span>
+      </div>
+    </div>
     <p id="desc" class="desc"></p>
     <p id="error" class="error" hidden></p>
   </article>
@@ -1921,12 +1946,22 @@ def write_watch_page(output_dir):
   var metaEl = document.getElementById('meta');
   var descEl = document.getElementById('desc');
   var errorEl = document.getElementById('error');
+  var liveGuide = document.getElementById('live-guide');
+  var liveNowTitle = document.getElementById('live-now-title');
+  var liveNowTime = document.getElementById('live-now-time');
+  var liveNextRow = document.getElementById('live-next-row');
+  var liveNextTitle = document.getElementById('live-next-title');
+  var liveNextTime = document.getElementById('live-next-time');
   var video = document.getElementById('player');
   var currentHls = null;
   var castContext = null;
   var channelTitle = '';
   var episodes = [];
   var currentIndex = -1;
+  var liveChannelId = '';
+  var liveSchedule = [];
+  var liveScheduleFetchedAt = 0;
+  var liveTimer = null;
   var lastPlayPauseToggle = 0;
 
   function showError(message) {
@@ -2128,6 +2163,129 @@ def write_watch_page(output_dir):
     });
   };
 
+  function formatLiveClock(value) {
+    var d = new Date(value);
+    if (isNaN(d.getTime())) return '';
+    return d.toLocaleTimeString('da-DK', {
+      timeZone: 'Europe/Copenhagen',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  }
+
+  function formatLiveRange(item) {
+    return formatLiveClock(item.startDate) + '–' + formatLiveClock(item.endDate);
+  }
+
+  function renderLiveGuide() {
+    if (!liveChannelId || !liveSchedule.length) {
+      liveGuide.hidden = true;
+      return;
+    }
+    var now = Date.now();
+    var sorted = liveSchedule.slice().sort(function (a, b) {
+      return Date.parse(a.startDate) - Date.parse(b.startDate);
+    });
+    var currentIndex = -1;
+    for (var i = 0; i < sorted.length; i++) {
+      var start = Date.parse(sorted[i].startDate);
+      var end = Date.parse(sorted[i].endDate);
+      if (start <= now && now < end) {
+        currentIndex = i;
+        break;
+      }
+    }
+    var current = currentIndex >= 0 ? sorted[currentIndex] : null;
+    var next = null;
+    if (currentIndex >= 0) {
+      for (var j = currentIndex + 1; j < sorted.length; j++) {
+        if (Date.parse(sorted[j].endDate) > now) {
+          next = sorted[j];
+          break;
+        }
+      }
+    } else {
+      for (var k = 0; k < sorted.length; k++) {
+        if (Date.parse(sorted[k].startDate) > now) {
+          next = sorted[k];
+          break;
+        }
+      }
+    }
+    liveGuide.hidden = false;
+    if (current && current.item && current.item.title) {
+      liveNowTitle.textContent = current.item.title;
+      liveNowTime.textContent = formatLiveRange(current);
+    } else {
+      liveNowTitle.textContent = 'Programinformation mangler';
+      liveNowTime.textContent = '';
+    }
+    if (next && next.item && next.item.title) {
+      liveNextRow.hidden = false;
+      liveNextTitle.textContent = next.item.title;
+      liveNextTime.textContent = formatLiveClock(next.startDate);
+    } else {
+      liveNextRow.hidden = true;
+    }
+  }
+
+  async function refreshLiveSchedule() {
+    if (!liveChannelId) return;
+    var query = new URLSearchParams({
+      device: 'web_browser',
+      lang: 'da',
+      sub: 'registered',
+      ff: 'idp,ldp,rpt',
+      geoLocation: 'dk',
+      isDeviceAbroad: 'false',
+      segments: 'drtv,optedin',
+      channels: liveChannelId,
+      date: new Date().toISOString().slice(0, 10),
+      hour: '0',
+      duration: '48'
+    });
+    try {
+      var res = await fetch('https://api.drtv-platform.dr.dk/api/schedules?' + query.toString());
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      var data = await res.json();
+      var group = null;
+      if (Array.isArray(data)) {
+        for (var i = 0; i < data.length; i++) {
+          if (data[i] && data[i].channelId === liveChannelId) {
+            group = data[i];
+            break;
+          }
+        }
+        if (!group && data.length) group = data[0];
+      }
+      liveSchedule = group && Array.isArray(group.schedules) ? group.schedules : [];
+      liveScheduleFetchedAt = Date.now();
+      renderLiveGuide();
+    } catch (err) {
+      console.warn('Live schedule failed', err);
+      liveGuide.hidden = true;
+    }
+  }
+
+  function startLiveGuide() {
+    if (liveTimer) {
+      clearInterval(liveTimer);
+      liveTimer = null;
+    }
+    if (!liveChannelId) {
+      liveGuide.hidden = true;
+      return;
+    }
+    refreshLiveSchedule();
+    liveTimer = setInterval(function () {
+      if (Date.now() - liveScheduleFetchedAt > 5 * 60 * 1000) {
+        refreshLiveSchedule();
+      } else {
+        renderLiveGuide();
+      }
+    }, 30000);
+  }
+
   function showEpisode(ep) {
     var previousIndex = currentIndex;
     currentIndex = episodes.indexOf(ep);
@@ -2149,6 +2307,7 @@ def write_watch_page(output_dir):
     document.title = ep.title + ' – ' + channelTitle;
     updateEpisodeNav();
     startPlayback(ep.streamUrl);
+    startLiveGuide();
     if (previousIndex !== -1 && castContext && castContext.getCurrentSession()) {
       castCurrentEpisode().catch(function (err) {
         console.warn('Cast update failed', err);
@@ -2182,6 +2341,16 @@ def write_watch_page(output_dir):
       backLink.href = 'shows.html#' + encodeURIComponent(showSlug);
       backLink.textContent = '← ' + channelTitle;
       backLink.title = 'Tilbage til afsnitslisten for ' + channelTitle;
+      if (/-live$/.test(episodeGuid)) {
+        try {
+          var liveRes = await fetch('live_channels.json');
+          if (liveRes.ok) {
+            var liveMap = await liveRes.json();
+            var liveInfo = liveMap && liveMap[showSlug];
+            if (liveInfo && liveInfo.channel_id) liveChannelId = liveInfo.channel_id;
+          }
+        } catch (err) {}
+      }
       var items = channel.getElementsByTagName('item');
       episodes = [];
       for (var i = 0; i < items.length; i++) {
@@ -2440,6 +2609,19 @@ def main():
         for channel in live_channels
         if channel["slug"] in live_feeds_by_slug
     ]
+    live_map = {
+        channel["slug"]: {
+            "channel_id": channel["channel_id"],
+            "title": channel["title"],
+        }
+        for channel in live_channels
+        if channel["slug"] in live_feeds_by_slug
+    }
+    if live_map:
+        (args.output_dir / "live_channels.json").write_text(
+            json.dumps(live_map, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
     write_index(feeds, args.output_dir)
 
 
