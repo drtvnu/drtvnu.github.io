@@ -1234,7 +1234,8 @@ def render_shows_page(groups, updated_label):
     td.cover-cell { width: 72px; padding-right: 0; }
     .name-line { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem; min-width: 0; }
     .badge { display: inline-block; font-size: .68rem; font-weight: 650; line-height: 1.4; padding: .1rem .5rem; border-radius: 999px; white-space: nowrap; background: rgba(176, 30, 36, .12); color: var(--accent); }
-    @media (prefers-color-scheme: dark) { .badge-recent { background: rgba(255, 107, 114, .16); } }
+    @media (prefers-color-scheme: dark) { .badge-recent, .badge-unseen { background: rgba(255, 107, 114, .16); } }
+    .ep-title .badge { margin-left: .35rem; vertical-align: middle; }
     .name a { color: inherit; font-weight: 650; text-decoration: none; }
     .name a:hover { color: var(--accent); }
     .fav { border: 0; background: transparent; padding: 0 .15rem; margin: 0; font-size: 1.15rem; line-height: 1; color: var(--muted); cursor: pointer; border-radius: 4px; flex: 0 0 auto; }
@@ -1362,6 +1363,101 @@ __GROUPS__
     return favorites.indexOf(slug) !== -1;
   }
 
+  var LAST_PLAYED_KEY = 'drtvnu_last_played';
+  var unseenCounts = {};
+  var unseenLoading = {};
+
+  function loadLastPlayed() {
+    try {
+      var raw = localStorage.getItem(LAST_PLAYED_KEY);
+      var data = raw ? JSON.parse(raw) : {};
+      return data && typeof data === 'object' ? data : {};
+    } catch (err) {
+      return {};
+    }
+  }
+
+  function countEpisodesSince(xmlText, since) {
+    var doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+    if (doc.getElementsByTagName('parsererror').length) return 0;
+    var items = doc.getElementsByTagName('item');
+    var count = 0;
+    for (var i = 0; i < items.length; i++) {
+      var pubNode = items[i].getElementsByTagName('pubDate')[0];
+      var pubTime = pubNode ? Date.parse(pubNode.textContent.trim()) : NaN;
+      if (!isNaN(pubTime) && pubTime > since) count++;
+    }
+    return count;
+  }
+
+  function setRowUnseen(row, count) {
+    var nameLine = row.querySelector('.name-line');
+    if (!nameLine) return;
+    var badge = row.querySelector('.badge-unseen');
+    if (count > 0) {
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'badge badge-unseen';
+        nameLine.appendChild(badge);
+      }
+      badge.textContent = count === 1 ? 'Nyt afsnit' : count + ' nye afsnit';
+    } else if (badge) {
+      badge.remove();
+    }
+  }
+
+  function updateUnseenBadgesForSlug(slug) {
+    var info = unseenCounts[slug];
+    document.querySelectorAll('#list-view .show-link').forEach(function (link) {
+      if (link.dataset.slug !== slug) return;
+      var row = link.closest('tr');
+      if (!row) return;
+      var badge = row.querySelector('.badge-unseen');
+      if (isFavorite(slug) && !isLiveRow(row) && info && info.since) {
+        setRowUnseen(row, info.count);
+      } else if (badge) {
+        badge.remove();
+      }
+    });
+  }
+
+  function updateUnseenIndicators() {
+    var lastPlayed = loadLastPlayed();
+    document.querySelectorAll('#list-view .show-link').forEach(function (link) {
+      var slug = link.dataset.slug;
+      var row = link.closest('tr');
+      if (!row) return;
+      var badge = row.querySelector('.badge-unseen');
+      var since = Number(lastPlayed[slug] || 0);
+      if (!isFavorite(slug) || isLiveRow(row) || !since) {
+        if (badge) badge.remove();
+        return;
+      }
+      if (unseenCounts[slug] && unseenCounts[slug].since === since) {
+        setRowUnseen(row, unseenCounts[slug].count);
+        return;
+      }
+      if (unseenLoading[slug] === since) return;
+      unseenLoading[slug] = since;
+      var xmlPromise = feedCache[slug]
+        ? Promise.resolve(feedCache[slug])
+        : fetch(encodeURIComponent(slug) + '/feed.xml').then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.text();
+          }).then(function (xmlText) {
+            feedCache[slug] = xmlText;
+            return xmlText;
+          });
+      xmlPromise.then(function (xmlText) {
+        unseenCounts[slug] = { since: since, count: countEpisodesSince(xmlText, since) };
+        unseenLoading[slug] = null;
+        updateUnseenBadgesForSlug(slug);
+      }).catch(function () {
+        unseenLoading[slug] = null;
+      });
+    });
+  }
+
   function updateFavButton(btn) {
     var slug = btn.dataset.slug;
     var fav = !!slug && isFavorite(slug);
@@ -1427,6 +1523,7 @@ __GROUPS__
     document.querySelectorAll('.fav').forEach(updateFavButton);
     sortShows();
     applyFilter();
+    updateUnseenIndicators();
   }
 
   var filterInput = document.getElementById('show-filter');
@@ -1490,6 +1587,8 @@ __GROUPS__
     if (!channel) throw new Error('Feedet har ingen kanal');
     var channelDesc = channel.getElementsByTagName('description')[0];
     showDesc.textContent = channelDesc ? channelDesc.textContent.trim() : '';
+    var lastPlayed = loadLastPlayed();
+    var since = Number(lastPlayed[slug] || 0);
     var items = Array.prototype.slice.call(channel.getElementsByTagName('item'));
     if (!items.length) throw new Error('Ingen afsnit fundet i feedet');
     var episodes = [];
@@ -1521,6 +1620,7 @@ __GROUPS__
         seasonNum: seasonNum,
         episodeNum: episodeNum,
         pubTime: pubTime,
+        isNew: since > 0 && pubTime > since,
         thumbUrl: imgEl ? imgEl.getAttribute('href') : ''
       });
     });
@@ -1580,6 +1680,12 @@ __GROUPS__
         t.className = 'ep-title';
         t.style.display = 'block';
         t.textContent = ep.title;
+        if (ep.isNew) {
+          var newBadge = document.createElement('span');
+          newBadge.className = 'badge badge-unseen';
+          newBadge.textContent = 'Ny';
+          t.appendChild(newBadge);
+        }
         body.appendChild(t);
         if (ep.meta) {
           var m = document.createElement('span');
@@ -1695,6 +1801,13 @@ __GROUPS__
   });
   sortShows();
   applyFilter();
+  updateUnseenIndicators();
+  window.addEventListener('pageshow', function (event) {
+    if (!event.persisted) return;
+    unseenCounts = {};
+    unseenLoading = {};
+    updateUnseenIndicators();
+  });
   window.addEventListener('hashchange', showFromHash);
   showFromHash();
 
@@ -2001,7 +2114,22 @@ def write_watch_page(output_dir):
   var liveSchedule = [];
   var liveScheduleFetchedAt = 0;
   var liveTimer = null;
+  var lastPlayedRecorded = false;
   var lastPlayPauseToggle = 0;
+
+  function markShowPlayed() {
+    if (!showSlug || /-live$/.test(episodeGuid)) return;
+    try {
+      var key = 'drtvnu_last_played';
+      var data = {};
+      try {
+        data = JSON.parse(localStorage.getItem(key) || '{}') || {};
+      } catch (err) {}
+      if (!data || typeof data !== 'object') data = {};
+      data[showSlug] = Date.now();
+      localStorage.setItem(key, JSON.stringify(data));
+    } catch (err) {}
+  }
 
   function showError(message) {
     errorEl.textContent = message;
@@ -2356,6 +2484,7 @@ def write_watch_page(output_dir):
     var previousIndex = currentIndex;
     currentIndex = episodes.indexOf(ep);
     episodeGuid = ep.guid;
+    lastPlayedRecorded = false;
     try {
       var nextUrl = new URL(location.href);
       nextUrl.searchParams.set('show', showSlug);
@@ -2445,6 +2574,13 @@ def write_watch_page(output_dir):
       showError('Kunne ikke indlæse afsnittet: ' + err.message);
     }
   }
+
+  video.addEventListener('play', function () {
+    if (!lastPlayedRecorded) {
+      lastPlayedRecorded = true;
+      markShowPlayed();
+    }
+  });
 
   video.addEventListener('pointerup', function () {
     setTimeout(function () {
