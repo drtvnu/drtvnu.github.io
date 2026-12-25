@@ -1159,7 +1159,7 @@ __ROWS__
   <footer>
     <p>Kopiér en feed-URL og indsæt den i din podcast-app. Videoafspilning kræver en klient med HLS-understøttelse (fx RSS Guard, VLC, mpv eller Kodi).</p>
     <p>Streamene er kodekeret som <strong>H.264 (AVC) video og AAC-lyd</strong> i en HLS-container (<code>.m3u8</code>), så afspilleren skal understøtte H.264/AAC over HLS. På Arch/Linux kræver VLC fx pakken <code>vlc-plugin-ffmpeg</code> for at kunne afspille H.264.</p>
-    <p>Genveje i afspilleren: <code>mellemrum</code> afspil/pause, <code>m</code> lyd fra/til, <code>f</code> fuldskærm, <code>j</code>/<code>l</code> −/+ 10 sek., <code>←</code>/<code>→</code> −/+ 5 sek., <code>↑</code>/<code>↓</code> lydstyrke.</p>
+    <p>Genveje i afspilleren: <code>mellemrum</code>/<code>k</code> afspil/pause, <code>m</code> lyd fra/til, <code>f</code> fuldskærm, <code>j</code>/<code>l</code> −/+ 10 sek., <code>←</code>/<code>→</code> −/+ 5 sek., <code>↑</code>/<code>↓</code> lydstyrke, <code>0</code>–<code>9</code> hop til procent, <code>Home</code>/<code>End</code> start/slut.</p>
     <p>Kildekode og feeds: <a href="https://github.com/drtvnu/drtvnu.github.io">github.com/drtvnu/drtvnu.github.io</a></p>
   </footer>
 </main>
@@ -1601,7 +1601,7 @@ def write_watch_page(output_dir):
     <p id="error" class="error" hidden></p>
   </article>
   <footer class="shortcuts">
-    <p>Genveje: <code>mellemrum</code> afspil/pause, <code>m</code> lyd fra/til, <code>f</code> fuldskærm, <code>j</code>/<code>l</code> −/+ 10 sek., <code>←</code>/<code>→</code> −/+ 5 sek., <code>↑</code>/<code>↓</code> lydstyrke.</p>
+    <p>Genveje: <code>mellemrum</code>/<code>k</code> afspil/pause, <code>m</code> lyd fra/til, <code>f</code> fuldskærm, <code>j</code>/<code>l</code> −/+ 10 sek., <code>←</code>/<code>→</code> −/+ 5 sek., <code>↑</code>/<code>↓</code> lydstyrke, <code>0</code>–<code>9</code> hop til procent, <code>Home</code>/<code>End</code> start/slut.</p>
   </footer>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
@@ -1674,6 +1674,11 @@ def write_watch_page(output_dir):
   function seekBy(delta) {
     if (!isFinite(video.duration)) return;
     video.currentTime = Math.max(0, Math.min(video.duration, video.currentTime + delta));
+  }
+
+  function seekToFraction(fraction) {
+    if (!isFinite(video.duration)) return;
+    video.currentTime = Math.max(0, Math.min(video.duration, video.duration * fraction));
   }
 
   function adjustVolume(delta) {
@@ -1787,6 +1792,12 @@ def write_watch_page(output_dir):
       if (!event.repeat) togglePlayPause();
       return;
     }
+    if (key === 'k') {
+      event.preventDefault();
+      event.stopPropagation();
+      if (!event.repeat) togglePlayPause();
+      return;
+    }
     if (event.repeat && (key === 'm' || key === 'f')) {
       event.preventDefault();
       event.stopPropagation();
@@ -1808,6 +1819,12 @@ def write_watch_page(output_dir):
       seekBy(-5);
     } else if (key === 'ArrowRight') {
       seekBy(5);
+    } else if (key >= '0' && key <= '9') {
+      seekToFraction(Number(key) / 10);
+    } else if (key === 'Home') {
+      seekToFraction(0);
+    } else if (key === 'End') {
+      seekToFraction(1);
     } else {
       return;
     }
