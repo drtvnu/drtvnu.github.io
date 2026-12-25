@@ -1686,9 +1686,12 @@ def write_watch_page(output_dir):
     body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
     main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
     .topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
-    .episode-nav { display: flex; gap: .5rem; }
+    .episode-nav { display: flex; gap: .5rem; flex-wrap: wrap; }
     .episode-nav button:disabled { opacity: .45; cursor: default; }
     .episode-nav button:disabled:hover { border-color: var(--line); color: var(--fg); }
+    #cast-button { display: inline-flex; align-items: center; gap: .35rem; }
+    #cast-button svg { width: 1rem; height: 1rem; }
+    #cast-button.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
     .heading h1 { margin: 0 0 .25rem; font-size: 1.55rem; letter-spacing: -.01em; }
     .meta { color: var(--muted); font-size: .85rem; margin: 0 0 1rem; }
     .video-wrap { background: #000; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 2px rgba(0, 0, 0, .08); }
@@ -1713,6 +1716,10 @@ def write_watch_page(output_dir):
   <header class="topbar">
     <a id="back-link" class="button" href="shows.html">← Alle serier</a>
     <div class="episode-nav">
+      <button id="cast-button" type="button" hidden aria-label="Send til Chromecast" title="Send til Chromecast">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 18v3h3c0-1.66-1.34-3-3-3zm0-4v2c2.76 0 5 2.24 5 5h2c0-3.87-3.13-7-7-7zm0-4v2c4.97 0 9 4.03 9 9h2c0-6.08-4.92-11-11-11zm20-7H3c-1.1 0-2 .9-2 2v3h2V5h18v14h-7v2h7c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z" fill="currentColor"/></svg>
+        Cast
+      </button>
       <button id="prev-episode" type="button" disabled aria-label="Forrige afsnit">← Forrige</button>
       <button id="next-episode" type="button" disabled aria-label="Næste afsnit">Næste →</button>
     </div>
@@ -1738,6 +1745,7 @@ def write_watch_page(output_dir):
   var showSlug = params.get('show') || '';
   var episodeGuid = params.get('episode') || '';
   var backLink = document.getElementById('back-link');
+  var castButton = document.getElementById('cast-button');
   var prevBtn = document.getElementById('prev-episode');
   var nextBtn = document.getElementById('next-episode');
   var loadingEl = document.getElementById('loading');
@@ -1748,6 +1756,7 @@ def write_watch_page(output_dir):
   var errorEl = document.getElementById('error');
   var video = document.getElementById('player');
   var currentHls = null;
+  var castContext = null;
   var channelTitle = '';
   var episodes = [];
   var currentIndex = -1;
@@ -1897,7 +1906,63 @@ def write_watch_page(output_dir):
     nextBtn.title = next ? next.title : '';
   }
 
+  function castCurrentEpisode() {
+    if (!castContext) return Promise.reject(new Error('Cast er ikke tilgængelig'));
+    var session = castContext.getCurrentSession();
+    var ep = currentIndex >= 0 ? episodes[currentIndex] : null;
+    if (!session || !ep) return Promise.reject(new Error('Ingen aktiv Cast-session eller video'));
+    var mediaInfo = new chrome.cast.media.MediaInfo(ep.streamUrl, 'application/x-mpegurl');
+    mediaInfo.metadata = new chrome.cast.media.GenericMediaMetadata();
+    mediaInfo.metadata.title = ep.title;
+    mediaInfo.metadata.subtitle = channelTitle;
+    var request = new chrome.cast.media.LoadRequest(mediaInfo);
+    request.currentTime = video.currentTime || 0;
+    request.autoplay = true;
+    return session.loadMedia(request).then(function () {
+      video.pause();
+    });
+  }
+
+  function updateCastButton(active) {
+    castButton.classList.toggle('is-active', !!active);
+    castButton.title = active ? 'Afslut Cast' : 'Send til Chromecast';
+  }
+
+  castButton.addEventListener('click', function () {
+    if (!castContext) return;
+    var session = castContext.getCurrentSession();
+    if (session) {
+      castCurrentEpisode().catch(function (err) {
+        console.warn('Cast failed', err);
+      });
+      return;
+    }
+    castContext.requestSession().then(function () {
+      return castCurrentEpisode();
+    }).catch(function (err) {
+      if (err && err.code !== 'cancel') console.warn('Cast failed', err);
+    });
+  });
+
+  window.__onGCastApiAvailable = function (isAvailable) {
+    if (!isAvailable || !window.cast || !cast.framework) return;
+    castContext = cast.framework.CastContext.getInstance();
+    castContext.setOptions({
+      receiverApplicationId: 'CC1AD845',
+      autoJoinPolicy: chrome.cast.AutoJoinPolicy.ORIGIN_SCOPED
+    });
+    castButton.hidden = false;
+    castContext.addEventListener(cast.framework.CastContextEventType.SESSION_STATE_CHANGED, function (event) {
+      var state = event.sessionState;
+      updateCastButton(
+        state === cast.framework.SessionState.SESSION_STARTED ||
+        state === cast.framework.SessionState.SESSION_RESUMED
+      );
+    });
+  };
+
   function showEpisode(ep) {
+    var previousIndex = currentIndex;
     currentIndex = episodes.indexOf(ep);
     episodeGuid = ep.guid;
     try {
@@ -1917,6 +1982,11 @@ def write_watch_page(output_dir):
     document.title = ep.title + ' – ' + channelTitle;
     updateEpisodeNav();
     startPlayback(ep.streamUrl);
+    if (previousIndex !== -1 && castContext && castContext.getCurrentSession()) {
+      castCurrentEpisode().catch(function (err) {
+        console.warn('Cast update failed', err);
+      });
+    }
   }
 
   prevBtn.addEventListener('click', function () {
@@ -2037,6 +2107,7 @@ def write_watch_page(output_dir):
   load();
 })();
 </script>
+<script src="https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1"></script>
 </body>
 </html>
 """
