@@ -1634,6 +1634,18 @@ __GROUPS__
     }
   }
 
+  function isLiveRow(row) {
+    if (!row) return false;
+    if (row.dataset.homeGroup === 'live') return true;
+    var tbody = row.closest ? row.closest('tbody') : null;
+    return !!(tbody && tbody.dataset.group === 'live');
+  }
+
+  function openLivePlayer(slug) {
+    location.href = 'watch.html?show=' + encodeURIComponent(slug) +
+      '&episode=' + encodeURIComponent(slug + '-live');
+  }
+
   function showFromHash() {
     var slug = location.hash.replace(/^#/, '');
     if (!slug) {
@@ -1643,6 +1655,11 @@ __GROUPS__
     var links = document.querySelectorAll('.show-link');
     for (var i = 0; i < links.length; i++) {
       if (links[i].dataset.slug === slug) {
+        var row = links[i].closest ? links[i].closest('tr') : null;
+        if (isLiveRow(row)) {
+          openLivePlayer(slug);
+          return;
+        }
         openShow(slug, links[i].dataset.title);
         return;
       }
@@ -1668,7 +1685,12 @@ __GROUPS__
       if (event.target.closest && event.target.closest('a, button')) return;
       if (window.getSelection && window.getSelection().toString()) return;
       var link = row.querySelector('.show-link');
-      if (link) location.hash = link.dataset.slug;
+      if (!link) return;
+      if (isLiveRow(row)) {
+        openLivePlayer(link.dataset.slug);
+      } else {
+        location.hash = link.dataset.slug;
+      }
     });
   });
   sortShows();
@@ -2374,6 +2396,9 @@ def write_watch_page(output_dir):
       backLink.textContent = '← ' + channelTitle;
       backLink.title = 'Tilbage til afsnitslisten for ' + channelTitle;
       if (/-live$/.test(episodeGuid)) {
+        backLink.href = 'shows.html';
+        backLink.textContent = '← Alle serier';
+        backLink.title = 'Tilbage til oversigten';
         try {
           var liveRes = await fetch('live_channels.json');
           if (liveRes.ok) {
