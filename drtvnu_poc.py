@@ -1472,6 +1472,11 @@ def write_landing_page(output_dir):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Advarsel – DRTV som podcasts</title>
+  <script>
+    if (/(?:^|; )drtvnu_warning_ack=1(?:;|$)/.test(document.cookie)) {
+      location.replace('shows.html');
+    }
+  </script>
   <style>
     :root { color-scheme: light dark; --bg: #f6f7f9; --fg: #1b1f24; --muted: #5b6470; --card: #fff; --line: #e3e7ec; --accent: #b01e24; }
     @media (prefers-color-scheme: dark) { :root { --bg: #121417; --fg: #e8ecf1; --muted: #9aa4b2; --card: #1b1e23; --line: #2a2f36; --accent: #ff6b72; } }
@@ -1495,10 +1500,15 @@ def write_landing_page(output_dir):
   <p>Vil du se DR's programmer, så brug venligst <a href="https://www.dr.dk/drtv">DRTV</a> eller DR's egne apps, hvor indholdet er tilgængeligt på DR's vilkår.</p>
   <div class="panel">
     <p>Hvis du alligevel vil fortsætte på eget ansvar:</p>
-    <a class="button" href="shows.html">Fortsæt til oversigten →</a>
+    <a class="button" href="shows.html" id="continue-link">Fortsæt til oversigten →</a>
   </div>
   <p class="muted">Kildekode: <a href="https://github.com/drtvnu/drtvnu.github.io">github.com/drtvnu/drtvnu.github.io</a></p>
 </main>
+<script>
+  document.getElementById('continue-link').addEventListener('click', function () {
+    document.cookie = 'drtvnu_warning_ack=1; path=/; max-age=31536000; SameSite=Lax';
+  });
+</script>
 </body>
 </html>
 """
