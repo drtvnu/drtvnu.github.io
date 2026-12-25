@@ -1,6 +1,6 @@
 {
-  "batch_offset": 700,
-  "updated_at": "2026-12-24T05:13:01Z",
+  "batch_offset": 800,
+  "updated_at": "2026-12-25T05:15:44Z",
   "shows": {
     "/serie/10-aar-senere_580994": {
       "title": "10 år senere",
@@ -838,8 +838,8 @@
     },
     "/serie/bablo_636681": {
       "title": "Bablo",
-      "latest": "2026-12-20T04:55:00+00:00",
-      "latest_title": "Bablo: Musikvideo",
+      "latest": "2026-12-25T04:55:00+00:00",
+      "latest_title": "Bablo: Velkommen til Bablo",
       "id": "2fd3dd5d-b721-400d-b79b-f51ae62232ca"
     },
     "/serie/babylon-berlin_620931": {
@@ -3454,8 +3454,8 @@
     },
     "/serie/en-saerlig-samtale_423652": {
       "title": "En særlig samtale",
-      "latest": "2025-12-25T05:00:00+00:00",
-      "latest_title": "En særlig samtale: Trine Dyrholm",
+      "latest": "2026-12-25T05:00:00+00:00",
+      "latest_title": "En særlig samtale: Christopher",
       "id": "48bd98c2-c2fb-45c1-bb98-8962de34cb0e"
     },
     "/serie/en-som-loke_592420": {
@@ -4330,7 +4330,7 @@
     },
     "/serie/fredagstamtam_357146": {
       "title": "FredagsTamTam",
-      "latest": "2026-12-18T05:00:00+00:00",
+      "latest": "2026-12-25T05:00:00+00:00",
       "latest_title": "FredagsTamTam",
       "id": "38939752-f702-4ab1-856d-f8c609621e4d"
     },
@@ -4930,8 +4930,8 @@
     },
     "/serie/gudstjenesten_7057": {
       "title": "Gudstjenesten",
-      "latest": "2026-12-20T08:59:38+00:00",
-      "latest_title": "Gudstjenesten: Kevin Petersen - Gud er tættere på, end vi tror. Også på gaden",
+      "latest": "2026-12-24T13:44:59+00:00",
+      "latest_title": "Gudstjenesten: fra Virum Kirke",
       "id": "0396f5b4-1594-493a-a571-91bdf776439c"
     },
     "/serie/guld-i-koebstaederne_7148": {
@@ -5038,8 +5038,8 @@
     },
     "/serie/hammerslag_7290": {
       "title": "Hammerslag",
-      "latest": "2026-07-29T04:00:00+00:00",
-      "latest_title": "Hammerslag: Nybyg med søudsigt",
+      "latest": "2026-12-25T05:00:00+00:00",
+      "latest_title": "Hammerslag: Drømmen om Mallorca",
       "id": "e4e22616-1c43-4fe2-896f-51971b5632fc"
     },
     "/serie/hanna-og-rally_133553": {
@@ -7432,8 +7432,8 @@
     },
     "/serie/laanerne_563793": {
       "title": "Lånerne",
-      "latest": "2026-12-18T05:00:00+00:00",
-      "latest_title": "Lånerne: En uventet gæst, del 3",
+      "latest": "2026-12-25T05:00:00+00:00",
+      "latest_title": "Lånerne: En uventet gæst, del 4",
       "id": "0fb0033b-ccb7-4adb-9742-57df699b297e"
     },
     "/serie/labans-jul_625380": {
@@ -8176,8 +8176,8 @@
     },
     "/serie/mesterlige-monsterboern_366564": {
       "title": "Mesterlige monsterbørn",
-      "latest": "2026-12-18T05:00:00+00:00",
-      "latest_title": "Mesterlige monsterbørn: Betamax",
+      "latest": "2026-12-25T05:00:00+00:00",
+      "latest_title": "Mesterlige monsterbørn: Den skrigende ræv",
       "id": "759701d9-39fa-4d79-9ee3-3a390d12f059"
     },
     "/serie/mesterskaberne_118826": {
@@ -8746,8 +8746,8 @@
     },
     "/serie/mord-efter-bogen_546370": {
       "title": "Mord efter bogen",
-      "latest": "2026-11-03T05:00:00+00:00",
-      "latest_title": "Mord efter bogen: Memento mori (1:2)",
+      "latest": "2026-12-25T05:00:00+00:00",
+      "latest_title": "Mord efter bogen: Skæbnens krone (1:2)",
       "id": "23fa9dec-b9ec-4812-b111-46a9f4f0645c"
     },
     "/serie/mord-i-middelalderen_150983": {
@@ -8794,7 +8794,7 @@
     },
     "/serie/morgenandagten_429428": {
       "title": "Morgenandagten",
-      "latest": "2026-12-23T07:05:00+00:00",
+      "latest": "2026-12-24T07:05:00+00:00",
       "latest_title": "Morgenandagten",
       "id": "9381f00c-0fd3-4cbf-9acc-3ecc4396f81a"
     },
@@ -9496,8 +9496,8 @@
     },
     "/serie/ormhildur-den-tapre_625925": {
       "title": "Ormhildur den Tapre",
-      "latest": "2026-11-27T05:00:00+00:00",
-      "latest_title": "Ormhildur den Tapre: Fløjten",
+      "latest": "2026-12-25T05:00:00+00:00",
+      "latest_title": "Ormhildur den Tapre: En fåret oplevelse",
       "id": "5a0eb9c0-2f14-4922-9b94-1187fd1d1101"
     },
     "/serie/os-_-det-er-bare-os_511231": {
@@ -9832,8 +9832,8 @@
     },
     "/serie/phineas-and-ferb_616906": {
       "title": "Phineas & Ferb",
-      "latest": "2026-12-17T17:56:13+00:00",
-      "latest_title": "Phineas & Ferb: Billedmagi",
+      "latest": "2026-12-24T18:37:07+00:00",
+      "latest_title": "Phineas & Ferb: Juleferien",
       "id": "a2d871a7-a147-447a-a8e8-271801df1325"
     },
     "/serie/phoenix_590020": {
@@ -9922,8 +9922,8 @@
     },
     "/serie/pokemon-_-sol-og-maane_606810": {
       "title": "Pokémon - Sol og måne",
-      "latest": "2026-12-23T04:55:00+00:00",
-      "latest_title": "Pokémon - Sol og måne: Den kloge holder ud",
+      "latest": "2026-12-25T04:55:00+00:00",
+      "latest_title": "Pokémon - Sol og måne: Finalerivaler",
       "id": "22449094-9e0d-409b-863f-f162324337aa"
     },
     "/serie/politiet-indefra_214585": {
@@ -12688,8 +12688,8 @@
     },
     "/serie/tva_358871": {
       "title": "TVA",
-      "latest": "2026-12-23T20:00:00+00:00",
-      "latest_title": "TVA: Ekspert om nedskydning: Finske myndigheder ved mere, end de fortæller",
+      "latest": "2026-12-24T17:30:00+00:00",
+      "latest_title": "TVA: Julevåbenhvile er i gang i Ukraine",
       "id": "67fee48a-5088-4298-b1b6-ea0f076411ec"
     },
     "/serie/tvaers-gennem-canada_628342": {
