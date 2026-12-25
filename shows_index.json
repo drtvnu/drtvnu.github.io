@@ -1,6 +1,6 @@
 {
-  "batch_offset": 900,
-  "updated_at": "2026-12-25T12:24:19Z",
+  "batch_offset": 1000,
+  "updated_at": "2026-12-25T21:12:01Z",
   "shows": {
     "/serie/10-aar-senere_580994": {
       "title": "10 år senere",
@@ -3508,8 +3508,8 @@
     },
     "/serie/essensen_314913": {
       "title": "Essensen",
-      "latest": "2026-12-02T05:00:00+00:00",
-      "latest_title": "Essensen: Krisen der kostede Danmark 400 milliarder",
+      "latest": "2026-12-25T20:10:00+00:00",
+      "latest_title": "Essensen: Sådan laves dyrt og billigt grisekød",
       "id": "f8fe5906-1323-4c29-8332-87b68797d589"
     },
     "/serie/et-glimt-af-danmark_6472": {
@@ -12688,7 +12688,7 @@
     },
     "/serie/tva_358871": {
       "title": "TVA",
-      "latest": "2026-12-25T11:00:00+00:00",
+      "latest": "2026-12-25T17:30:00+00:00",
       "latest_title": "TVA: Nedskudt objekt var formentlig russisk missil",
       "id": "67fee48a-5088-4298-b1b6-ea0f076411ec"
     },
