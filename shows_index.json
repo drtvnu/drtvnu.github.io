@@ -1,6 +1,6 @@
 {
-  "batch_offset": 1200,
-  "updated_at": "2026-12-25T21:25:25Z",
+  "batch_offset": 1300,
+  "updated_at": "2026-12-25T21:28:42Z",
   "shows": {
     "/serie/10-aar-senere_580994": {
       "title": "10 år senere",
@@ -7288,8 +7288,8 @@
     },
     "/serie/kriminalkommissaer-barnaby_507006": {
       "title": "Kriminalkommissær Barnaby",
-      "latest": "2025-12-27T05:00:00+00:00",
-      "latest_title": "Kriminalkommissær Barnaby: Mørkets skatte",
+      "latest": "2026-12-25T05:00:00+00:00",
+      "latest_title": "Kriminalkommissær Barnaby: Sans for drab",
       "id": "dbee10f0-896d-48ad-833b-e7342e8c6109"
     },
     "/serie/kriminelt_168898": {
