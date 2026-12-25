@@ -1088,6 +1088,11 @@ def render_shows_page(groups, updated_label):
     h2 { margin: 0 0 .35rem; font-size: 1.6rem; letter-spacing: -.01em; }
     .lead { color: var(--muted); margin: 0 0 2rem; max-width: 60ch; }
     .updated { color: var(--muted); font-size: .82rem; margin: -1.25rem 0 1.5rem; }
+    .filter-bar { margin: 0 0 1rem; }
+    #show-filter { width: 100%; font: inherit; font-size: .95rem; padding: .55rem .8rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--fg); }
+    #show-filter::placeholder { color: var(--muted); }
+    #show-filter:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .filter-empty { color: var(--muted); font-size: .85rem; margin: -.4rem 0 1rem; }
     .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
     table { width: 100%; border-collapse: collapse; }
     td { padding: .9rem 1rem; border-top: 1px solid var(--line); vertical-align: middle; }
@@ -1153,6 +1158,10 @@ def render_shows_page(groups, updated_label):
     <h1>DRTV som podcasts</h1>
     <p class="lead">Genudgivelse af udvalgte DRTV-serier som videopodcasts via RSS, uden forsinkelser. Feeds indeholder direkte HLS-links (<code>.m3u8</code>) til DR's egen CDN – intet transkodning eller genhosting.</p>
     <p class="updated">Sidst opdateret: __UPDATED__</p>
+    <div class="filter-bar">
+      <input id="show-filter" type="search" placeholder="Filtrér serier…" aria-label="Filtrér serier" autocomplete="off">
+    </div>
+    <p id="filter-empty" class="filter-empty" hidden>Ingen serier matcher.</p>
     <div class="panel">
       <table>
 __GROUPS__
@@ -1257,6 +1266,38 @@ __GROUPS__
     document.querySelectorAll('.fav').forEach(updateFavButton);
     sortShows();
   }
+
+  var filterInput = document.getElementById('show-filter');
+  var filterEmpty = document.getElementById('filter-empty');
+
+  function applyFilter() {
+    var query = (filterInput.value || '').trim().toLowerCase();
+    var anyMatch = false;
+    document.querySelectorAll('#list-view tbody').forEach(function (tbody) {
+      var visible = 0;
+      tbody.querySelectorAll('tr:not(.group-row)').forEach(function (row) {
+        var link = row.querySelector('.show-link');
+        var desc = row.querySelector('.desc');
+        var text = (
+          (link ? link.textContent : '') + ' ' + (desc ? desc.textContent : '')
+        ).toLowerCase();
+        var match = !query || text.indexOf(query) !== -1;
+        row.hidden = !match;
+        if (match) visible++;
+      });
+      tbody.hidden = visible === 0;
+      if (visible) anyMatch = true;
+    });
+    filterEmpty.hidden = anyMatch;
+  }
+
+  filterInput.addEventListener('input', applyFilter);
+  filterInput.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+      filterInput.value = '';
+      applyFilter();
+    }
+  });
 
   function tagText(el, names) {
     for (var i = 0; i < names.length; i++) {
@@ -1469,6 +1510,7 @@ __GROUPS__
     });
   });
   sortShows();
+  applyFilter();
   window.addEventListener('hashchange', showFromHash);
   showFromHash();
 
