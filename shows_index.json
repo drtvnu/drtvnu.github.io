@@ -1,6 +1,6 @@
 {
-  "batch_offset": 800,
-  "updated_at": "2026-12-25T05:15:44Z",
+  "batch_offset": 900,
+  "updated_at": "2026-12-25T12:24:19Z",
   "shows": {
     "/serie/10-aar-senere_580994": {
       "title": "10 år senere",
@@ -1216,8 +1216,8 @@
     },
     "/serie/bluey_227278": {
       "title": "Bluey",
-      "latest": "2022-11-16T06:22:46+00:00",
-      "latest_title": "Bluey: Tryllefjer",
+      "latest": "2022-11-17T06:25:05+00:00",
+      "latest_title": "Bluey: Squash",
       "id": "e37668b4-e98b-4159-91a1-6e58024c975f"
     },
     "/serie/blyppernes-foerste-aar_456536": {
@@ -4930,7 +4930,7 @@
     },
     "/serie/gudstjenesten_7057": {
       "title": "Gudstjenesten",
-      "latest": "2026-12-24T13:44:59+00:00",
+      "latest": "2026-12-25T09:00:00+00:00",
       "latest_title": "Gudstjenesten: fra Virum Kirke",
       "id": "0396f5b4-1594-493a-a571-91bdf776439c"
     },
@@ -12688,8 +12688,8 @@
     },
     "/serie/tva_358871": {
       "title": "TVA",
-      "latest": "2026-12-24T17:30:00+00:00",
-      "latest_title": "TVA: Julevåbenhvile er i gang i Ukraine",
+      "latest": "2026-12-25T11:00:00+00:00",
+      "latest_title": "TVA: Nedskudt objekt var formentlig russisk missil",
       "id": "67fee48a-5088-4298-b1b6-ea0f076411ec"
     },
     "/serie/tvaers-gennem-canada_628342": {
@@ -12970,8 +12970,8 @@
     },
     "/serie/underdogs_634927": {
       "title": "Underdogs - De sjove, de skøre og de utroligt klamme",
-      "latest": "2026-12-20T07:15:05+00:00",
-      "latest_title": "Underdogs - De sjove, de skøre og de utroligt klamme: Blomsterne og bierne",
+      "latest": "2026-12-25T07:17:49+00:00",
+      "latest_title": "Underdogs - De sjove, de skøre og de utroligt klamme: Snyd og bedrag",
       "id": "06ed59b1-fa08-4c98-a552-8b52b35a563f"
     },
     "/serie/undergrundsbanken_615093": {
