@@ -1565,7 +1565,10 @@ def write_watch_page(output_dir):
     [hidden] { display: none !important; }
     body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
     main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
-    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+    .episode-nav { display: flex; gap: .5rem; }
+    .episode-nav button:disabled { opacity: .45; cursor: default; }
+    .episode-nav button:disabled:hover { border-color: var(--line); color: var(--fg); }
     .heading h1 { margin: 0 0 .25rem; font-size: 1.55rem; letter-spacing: -.01em; }
     .meta { color: var(--muted); font-size: .85rem; margin: 0 0 1rem; }
     .video-wrap { background: #000; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 2px rgba(0, 0, 0, .08); }
@@ -1589,6 +1592,10 @@ def write_watch_page(output_dir):
 <main>
   <header class="topbar">
     <a id="back-link" class="button" href="shows.html">← Alle serier</a>
+    <div class="episode-nav">
+      <button id="prev-episode" type="button" disabled aria-label="Forrige afsnit">← Forrige</button>
+      <button id="next-episode" type="button" disabled aria-label="Næste afsnit">Næste →</button>
+    </div>
   </header>
   <div id="loading" class="status">Indlæser afsnit…</div>
   <article id="watch" hidden>
@@ -1611,6 +1618,8 @@ def write_watch_page(output_dir):
   var showSlug = params.get('show') || '';
   var episodeGuid = params.get('episode') || '';
   var backLink = document.getElementById('back-link');
+  var prevBtn = document.getElementById('prev-episode');
+  var nextBtn = document.getElementById('next-episode');
   var loadingEl = document.getElementById('loading');
   var watchEl = document.getElementById('watch');
   var titleEl = document.getElementById('title');
@@ -1619,6 +1628,9 @@ def write_watch_page(output_dir):
   var errorEl = document.getElementById('error');
   var video = document.getElementById('player');
   var currentHls = null;
+  var channelTitle = '';
+  var episodes = [];
+  var currentIndex = -1;
   var lastPlayPauseToggle = 0;
 
   function showError(message) {
@@ -1688,19 +1700,27 @@ def write_watch_page(output_dir):
   }
 
   function startPlayback(url) {
+    if (currentHls) {
+      currentHls.destroy();
+      currentHls = null;
+    }
+    video.pause();
+    errorEl.hidden = true;
+    errorEl.textContent = '';
     if (window.Hls && Hls.isSupported()) {
-      currentHls = new Hls({ enableWorker: true });
-      currentHls.on(Hls.Events.MANIFEST_PARSED, function () {
+      var hls = new Hls({ enableWorker: true });
+      currentHls = hls;
+      hls.on(Hls.Events.MANIFEST_PARSED, function () {
         video.play().catch(function () {});
       });
-      currentHls.on(Hls.Events.ERROR, function (evt, data) {
-        if (data && data.fatal) {
+      hls.on(Hls.Events.ERROR, function (evt, data) {
+        if (data && data.fatal && currentHls === hls) {
           console.error('HLS playback error', data);
           showError('Kunne ikke afspille streamen. Den kan være geoblokeret uden for Danmark, eller der kan være et netværksproblem.');
         }
       });
-      currentHls.loadSource(url);
-      currentHls.attachMedia(video);
+      hls.loadSource(url);
+      hls.attachMedia(video);
     } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
       video.src = url;
       video.play().catch(function () {});
@@ -1709,14 +1729,82 @@ def write_watch_page(output_dir):
     }
   }
 
-  function findItem(doc) {
-    var items = doc.getElementsByTagName('item');
-    for (var i = 0; i < items.length; i++) {
-      var guidNode = items[i].getElementsByTagName('guid')[0];
-      if (guidNode && guidNode.textContent.trim() === episodeGuid) return items[i];
-    }
-    return null;
+  function episodeFromItem(item) {
+    var guidNode = item.getElementsByTagName('guid')[0];
+    var enc = item.getElementsByTagName('enclosure')[0];
+    var streamUrl = enc ? enc.getAttribute('url') : '';
+    if (!guidNode || !streamUrl) return null;
+    var season = tagText(item, ['itunes:season', 'season']);
+    var episode = tagText(item, ['itunes:episode', 'episode']);
+    var pubRaw = tagText(item, ['pubDate']);
+    var pubTime = Date.parse(pubRaw);
+    if (isNaN(pubTime)) pubTime = 0;
+    return {
+      guid: guidNode.textContent.trim(),
+      title: tagText(item, ['title']),
+      desc: tagText(item, ['description']),
+      pub: formatDate(pubRaw),
+      duration: tagText(item, ['itunes:duration', 'duration']),
+      season: season,
+      episode: episode,
+      seasonNum: season !== '' && !isNaN(Number(season)) ? Number(season) : null,
+      episodeNum: episode !== '' && !isNaN(Number(episode)) ? Number(episode) : null,
+      pubTime: pubTime,
+      streamUrl: streamUrl
+    };
   }
+
+  function sortEpisodes(list) {
+    list.sort(function (a, b) {
+      var as = a.seasonNum === null ? -1 : a.seasonNum;
+      var bs = b.seasonNum === null ? -1 : b.seasonNum;
+      if (as !== bs) return as - bs;
+      if (a.episodeNum !== null && b.episodeNum !== null && a.episodeNum !== b.episodeNum) {
+        return a.episodeNum - b.episodeNum;
+      }
+      if (a.episodeNum !== null && b.episodeNum === null) return -1;
+      if (a.episodeNum === null && b.episodeNum !== null) return 1;
+      return a.pubTime - b.pubTime;
+    });
+  }
+
+  function updateEpisodeNav() {
+    var prev = currentIndex > 0 ? episodes[currentIndex - 1] : null;
+    var next = currentIndex >= 0 && currentIndex < episodes.length - 1 ? episodes[currentIndex + 1] : null;
+    prevBtn.disabled = !prev;
+    nextBtn.disabled = !next;
+    prevBtn.title = prev ? prev.title : '';
+    nextBtn.title = next ? next.title : '';
+  }
+
+  function showEpisode(ep) {
+    currentIndex = episodes.indexOf(ep);
+    episodeGuid = ep.guid;
+    try {
+      var nextUrl = new URL(location.href);
+      nextUrl.searchParams.set('show', showSlug);
+      nextUrl.searchParams.set('episode', ep.guid);
+      history.replaceState(null, '', nextUrl.pathname + nextUrl.search);
+    } catch (err) {}
+    var metaParts = [channelTitle];
+    if (ep.season) metaParts.push('Sæson ' + ep.season);
+    if (ep.episode) metaParts.push('Afsnit ' + ep.episode);
+    if (ep.pub) metaParts.push(ep.pub);
+    if (ep.duration) metaParts.push(ep.duration);
+    titleEl.textContent = ep.title;
+    metaEl.textContent = metaParts.join(' · ');
+    descEl.textContent = ep.desc;
+    document.title = ep.title + ' – ' + channelTitle;
+    updateEpisodeNav();
+    startPlayback(ep.streamUrl);
+  }
+
+  prevBtn.addEventListener('click', function () {
+    if (currentIndex > 0) showEpisode(episodes[currentIndex - 1]);
+  });
+  nextBtn.addEventListener('click', function () {
+    if (currentIndex >= 0 && currentIndex < episodes.length - 1) showEpisode(episodes[currentIndex + 1]);
+  });
 
   async function load() {
     if (!showSlug || !episodeGuid) {
@@ -1733,33 +1821,28 @@ def write_watch_page(output_dir):
       if (doc.getElementsByTagName('parsererror').length) throw new Error('Kunne ikke læse feedet');
       var channel = doc.getElementsByTagName('channel')[0];
       if (!channel) throw new Error('Feedet har ingen kanal');
-      var channelTitle = tagText(channel, ['title']) || showSlug;
+      channelTitle = tagText(channel, ['title']) || showSlug;
       backLink.href = 'shows.html#' + encodeURIComponent(showSlug);
       backLink.textContent = '← ' + channelTitle;
       backLink.title = 'Tilbage til afsnitslisten for ' + channelTitle;
-      var item = findItem(doc);
-      if (!item) throw new Error('Afsnittet findes ikke i feedet');
-      var enc = item.getElementsByTagName('enclosure')[0];
-      var streamUrl = enc ? enc.getAttribute('url') : '';
-      if (!streamUrl) throw new Error('Ingen stream-URL i feedet');
-      var epTitle = tagText(item, ['title']);
-      var desc = tagText(item, ['description']);
-      var pub = formatDate(tagText(item, ['pubDate']));
-      var duration = tagText(item, ['itunes:duration', 'duration']);
-      var season = tagText(item, ['itunes:season', 'season']);
-      var episode = tagText(item, ['itunes:episode', 'episode']);
-      var metaParts = [channelTitle];
-      if (season) metaParts.push('Sæson ' + season);
-      if (episode) metaParts.push('Afsnit ' + episode);
-      if (pub) metaParts.push(pub);
-      if (duration) metaParts.push(duration);
-      titleEl.textContent = epTitle;
-      metaEl.textContent = metaParts.join(' · ');
-      descEl.textContent = desc;
-      document.title = epTitle + ' – ' + channelTitle;
+      var items = channel.getElementsByTagName('item');
+      episodes = [];
+      for (var i = 0; i < items.length; i++) {
+        var ep = episodeFromItem(items[i]);
+        if (ep) episodes.push(ep);
+      }
+      sortEpisodes(episodes);
+      var requestedIndex = -1;
+      for (var j = 0; j < episodes.length; j++) {
+        if (episodes[j].guid === episodeGuid) {
+          requestedIndex = j;
+          break;
+        }
+      }
+      if (requestedIndex === -1) throw new Error('Afsnittet findes ikke i feedet');
       loadingEl.hidden = true;
       watchEl.hidden = false;
-      startPlayback(streamUrl);
+      showEpisode(episodes[requestedIndex]);
     } catch (err) {
       console.error(err);
       loadingEl.hidden = true;
