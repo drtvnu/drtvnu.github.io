@@ -18,7 +18,6 @@ concurrency:
 
 jobs:
   build:
-    if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip feeds]') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -34,11 +33,13 @@ jobs:
           node-version: "22"
 
       - name: Install browser login helper
+        if: ${{ !contains(github.event.head_commit.message, '[skip feeds]') }}
         run: |
           npm install -g agent-browser
           agent-browser install --with-deps
 
       - name: Check DR credentials
+        if: ${{ !contains(github.event.head_commit.message, '[skip feeds]') }}
         env:
           DR_EMAIL: ${{ secrets.DR_EMAIL }}
           DR_PASSWORD: ${{ secrets.DR_PASSWORD }}
@@ -49,10 +50,15 @@ jobs:
           fi
 
       - name: Generate feeds and site
+        if: ${{ !contains(github.event.head_commit.message, '[skip feeds]') }}
         env:
           DR_EMAIL: ${{ secrets.DR_EMAIL }}
           DR_PASSWORD: ${{ secrets.DR_PASSWORD }}
         run: python3 drtvnu_poc.py _site --latest-seasons 0 --recent 50 --recent-days 30 --index-batch 100
+
+      - name: Rebuild static site without fetching shows
+        if: ${{ contains(github.event.head_commit.message, '[skip feeds]') }}
+        run: python3 drtvnu_poc.py _site --static-only
 
       - name: Commit updated show index
         run: |

@@ -27,6 +27,7 @@ import uuid
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime, parsedate_to_datetime
+from html import unescape
 from pathlib import Path
 from xml.sax.saxutils import escape
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -1044,6 +1045,13 @@ def write_index(feeds, output_dir):
       </tr>"""
         )
 
+    html = render_shows_page(rows, updated_label)
+    (output_dir / "shows.html").write_text(html, encoding="utf-8")
+    write_watch_page(output_dir)
+    write_landing_page(output_dir)
+
+
+def render_shows_page(rows, updated_label):
     template = """<!doctype html>
 <html lang="da">
 <head>
@@ -1458,7 +1466,34 @@ __ROWS__
 </body>
 </html>
 """
-    html = template.replace("__ROWS__", "\n".join(rows)).replace("__UPDATED__", escape(updated_label))
+    return template.replace("__ROWS__", "\n".join(rows)).replace("__UPDATED__", escape(updated_label))
+
+
+def rebuild_static_site(output_dir):
+    base = SITE_BASE.rstrip("/")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    with urllib.request.urlopen(f"{base}/shows.html", timeout=30) as res:
+        existing_shows = res.read().decode("utf-8")
+    rows_match = re.search(r"<tbody>(.*?)</tbody>", existing_shows, re.S)
+    updated_match = re.search(
+        r'<p class="updated">Sidst opdateret: (.*?)</p>', existing_shows, re.S
+    )
+    if not rows_match or not updated_match:
+        raise RuntimeError("Could not parse the published shows.html")
+    rows_html = rows_match.group(1).strip()
+    updated_html = updated_match.group(1)
+    feed_paths = sorted(set(re.findall(r'href="([^"]+/feed\.xml)"', existing_shows)))
+
+    def download_feed(path):
+        dest = output_dir / path
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with urllib.request.urlopen(f"{base}/{path}", timeout=60) as res:
+            dest.write_bytes(res.read())
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        list(pool.map(download_feed, feed_paths))
+
+    html = render_shows_page([rows_html], unescape(updated_html))
     (output_dir / "shows.html").write_text(html, encoding="utf-8")
     write_watch_page(output_dir)
     write_landing_page(output_dir)
@@ -1809,8 +1844,16 @@ def main():
         action="store_true",
         help="ignore previously published feeds and re-fetch every episode",
     )
+    parser.add_argument(
+        "--static-only",
+        action="store_true",
+        help="reuse published feeds and rebuild only the site pages",
+    )
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
+    if args.static_only:
+        rebuild_static_site(args.output_dir)
+        return
     token = get_session_token()
     shows = []
     if args.recent:
