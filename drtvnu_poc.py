@@ -1536,8 +1536,6 @@ def write_watch_page(output_dir):
     .video-wrap video { display: block; width: 100%; max-height: 75vh; aspect-ratio: 16 / 9; background: #000; }
     .button, button { font: inherit; font-size: .85rem; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 7px; padding: .42rem .75rem; cursor: pointer; text-decoration: none; display: inline-block; }
     .button:hover, button:hover { border-color: var(--accent); color: var(--accent); }
-    .cc-button { font-weight: 700; letter-spacing: .03em; }
-    .cc-button.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
     .desc { color: var(--muted); font-size: .92rem; white-space: pre-line; margin-top: 1rem; }
     .error { color: var(--accent); margin-top: 1rem; }
     .shortcuts { color: var(--muted); font-size: .82rem; margin-top: 2rem; }
@@ -1553,7 +1551,6 @@ def write_watch_page(output_dir):
 <main>
   <header class="topbar">
     <a id="back-link" class="button" href="shows.html">← Alle serier</a>
-    <button id="captions-toggle" class="button cc-button is-active" type="button" aria-pressed="true" aria-label="Undertekster" title="Undertekster (c)">CC</button>
   </header>
   <div id="loading" class="status">Indlæser afsnit…</div>
   <article id="watch" hidden>
@@ -1576,7 +1573,6 @@ def write_watch_page(output_dir):
   var showSlug = params.get('show') || '';
   var episodeGuid = params.get('episode') || '';
   var backLink = document.getElementById('back-link');
-  var captionsBtn = document.getElementById('captions-toggle');
   var loadingEl = document.getElementById('loading');
   var watchEl = document.getElementById('watch');
   var titleEl = document.getElementById('title');
@@ -1606,12 +1602,6 @@ def write_watch_page(output_dir):
     var d = new Date(value);
     if (isNaN(d.getTime())) return value;
     return d.toLocaleDateString('da-DK', { day: 'numeric', month: 'short', year: 'numeric' });
-  }
-
-  function updateCaptionsButton() {
-    captionsBtn.classList.toggle('is-active', captionsOn);
-    captionsBtn.setAttribute('aria-pressed', captionsOn ? 'true' : 'false');
-    captionsBtn.title = captionsOn ? 'Undertekster til (c)' : 'Undertekster fra (c)';
   }
 
   function isDanishLabel(label) {
@@ -1664,7 +1654,6 @@ def write_watch_page(output_dir):
         video.textTracks[j].mode = j === chosen ? 'showing' : 'disabled';
       }
     }
-    updateCaptionsButton();
   }
 
   function toggleCaptions() {
@@ -1805,8 +1794,6 @@ def write_watch_page(output_dir):
     }
   }
 
-  captionsBtn.addEventListener('click', toggleCaptions);
-  updateCaptionsButton();
   window.addEventListener('keydown', function (event) {
     if (watchEl.hidden || event.ctrlKey || event.metaKey || event.altKey) return;
     var tag = (event.target && event.target.tagName || '').toLowerCase();
