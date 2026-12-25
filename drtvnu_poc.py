@@ -76,10 +76,10 @@ PINNED_SLUGS = {show["slug"] for show in SHOWS}
 LIVE_LIST_ID = "77589cbe-69d7-8dc6-88f8-40efaf8a49a3"  # DRTV "Se live tv"
 
 SHOW_GROUPS = [
-    ("live", "Live"),
     ("recent", "Netop tilføjet"),
     ("active", "Senest opdateret"),
     ("pinned", "Faste serier"),
+    ("live", "Live"),
 ]
 
 
