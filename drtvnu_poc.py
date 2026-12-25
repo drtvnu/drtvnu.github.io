@@ -1871,6 +1871,10 @@ def write_watch_page(output_dir):
     .live-now-label { color: var(--accent); }
     .live-title { font-weight: 650; }
     .live-time { color: var(--muted); font-size: .82rem; white-space: nowrap; }
+    .live-progress-row { display: flex; align-items: center; gap: .6rem; margin-top: .45rem; }
+    .live-progress { flex: 1; height: 4px; background: var(--soft); border-radius: 999px; overflow: hidden; pointer-events: none; }
+    .live-progress-fill { height: 100%; width: 0; background: var(--accent); border-radius: inherit; }
+    .live-progress-text { color: var(--muted); font-size: .78rem; white-space: nowrap; }
     .button, button { font: inherit; font-size: .85rem; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 7px; padding: .42rem .75rem; cursor: pointer; text-decoration: none; display: inline-block; }
     .button:hover, button:hover { border-color: var(--accent); color: var(--accent); }
     .button:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -1914,6 +1918,12 @@ def write_watch_page(output_dir):
         <span class="live-title" id="live-now-title"></span>
         <span class="live-time" id="live-now-time"></span>
       </div>
+      <div class="live-progress-row" id="live-progress-row">
+        <div class="live-progress" id="live-progress" role="progressbar" aria-label="Programfremskridt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="live-progress-fill" id="live-progress-fill"></div>
+        </div>
+        <span class="live-progress-text" id="live-progress-text"></span>
+      </div>
       <div class="live-row" id="live-next-row">
         <span class="live-label">Næste</span>
         <span class="live-title" id="live-next-title"></span>
@@ -1949,6 +1959,10 @@ def write_watch_page(output_dir):
   var liveGuide = document.getElementById('live-guide');
   var liveNowTitle = document.getElementById('live-now-title');
   var liveNowTime = document.getElementById('live-now-time');
+  var liveProgressRow = document.getElementById('live-progress-row');
+  var liveProgress = document.getElementById('live-progress');
+  var liveProgressFill = document.getElementById('live-progress-fill');
+  var liveProgressText = document.getElementById('live-progress-text');
   var liveNextRow = document.getElementById('live-next-row');
   var liveNextTitle = document.getElementById('live-next-title');
   var liveNextTime = document.getElementById('live-next-time');
@@ -2216,9 +2230,27 @@ def write_watch_page(output_dir):
     if (current && current.item && current.item.title) {
       liveNowTitle.textContent = current.item.title;
       liveNowTime.textContent = formatLiveRange(current);
+      var startMs = Date.parse(current.startDate);
+      var endMs = Date.parse(current.endDate);
+      var total = endMs - startMs;
+      var elapsed = Math.max(0, Math.min(total, now - startMs));
+      var percent = total > 0 ? Math.round((elapsed / total) * 100) : 0;
+      liveProgressRow.hidden = false;
+      liveProgressFill.style.width = percent + '%';
+      liveProgress.setAttribute('aria-valuenow', String(percent));
+      var remaining = Math.max(0, Math.ceil((endMs - now) / 60000));
+      if (remaining <= 0) {
+        liveProgressText.textContent = 'Slutter nu';
+      } else if (remaining >= 60) {
+        liveProgressText.textContent =
+          Math.floor(remaining / 60) + ' t ' + (remaining % 60) + ' min tilbage';
+      } else {
+        liveProgressText.textContent = remaining + ' min tilbage';
+      }
     } else {
       liveNowTitle.textContent = 'Programinformation mangler';
       liveNowTime.textContent = '';
+      liveProgressRow.hidden = true;
     }
     if (next && next.item && next.item.title) {
       liveNextRow.hidden = false;
