@@ -1164,6 +1164,9 @@ def render_shows_page(groups, updated_label):
     <p id="filter-empty" class="filter-empty" hidden>Ingen serier matcher.</p>
     <div class="panel">
       <table>
+        <tbody id="favorites-group" hidden>
+          <tr class="group-row"><th colspan="4">Favoritter</th></tr>
+        </tbody>
 __GROUPS__
       </table>
     </div>
@@ -1236,22 +1239,47 @@ __GROUPS__
   }
 
   function sortShows() {
-    document.querySelectorAll('#list-view tbody').forEach(function (tbody) {
+    var table = document.querySelector('#list-view table');
+    var favTbody = document.getElementById('favorites-group');
+    if (!table || !favTbody) return;
+    table.querySelectorAll('tbody').forEach(function (tbody) {
+      if (tbody === favTbody) return;
+      var groupKey = tbody.dataset.group || 'pinned';
       var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr:not(.group-row)'));
       rows.forEach(function (row, idx) {
         if (!row.dataset.order) row.dataset.order = String(idx);
+        if (!row.dataset.homeGroup) row.dataset.homeGroup = groupKey;
       });
-      rows.sort(function (a, b) {
-        var fa = a.querySelector('.fav');
-        var fb = b.querySelector('.fav');
-        var ia = fa ? favorites.indexOf(fa.dataset.slug) : -1;
-        var ib = fb ? favorites.indexOf(fb.dataset.slug) : -1;
-        if (ia === -1 && ib === -1) return Number(a.dataset.order) - Number(b.dataset.order);
-        if (ia === -1) return 1;
-        if (ib === -1) return -1;
-        return ia - ib;
+    });
+    var allRows = Array.prototype.slice.call(
+      table.querySelectorAll('tbody tr:not(.group-row)')
+    );
+    favorites.forEach(function (slug) {
+      for (var i = 0; i < allRows.length; i++) {
+        var fav = allRows[i].querySelector('.fav');
+        if (fav && fav.dataset.slug === slug) {
+          favTbody.appendChild(allRows[i]);
+          break;
+        }
+      }
+    });
+    var homeGroups = {};
+    allRows.forEach(function (row) {
+      var fav = row.querySelector('.fav');
+      var slug = fav ? fav.dataset.slug : '';
+      if (slug && favorites.indexOf(slug) !== -1) return;
+      var home = row.dataset.homeGroup;
+      if (!home) return;
+      if (!homeGroups[home]) homeGroups[home] = [];
+      homeGroups[home].push(row);
+    });
+    Object.keys(homeGroups).forEach(function (home) {
+      var tbody = table.querySelector('tbody[data-group="' + home + '"]');
+      if (!tbody) return;
+      homeGroups[home].sort(function (a, b) {
+        return Number(a.dataset.order) - Number(b.dataset.order);
       });
-      rows.forEach(function (row) { tbody.appendChild(row); });
+      homeGroups[home].forEach(function (row) { tbody.appendChild(row); });
     });
   }
 
@@ -1265,6 +1293,7 @@ __GROUPS__
     saveFavorites(favorites);
     document.querySelectorAll('.fav').forEach(updateFavButton);
     sortShows();
+    applyFilter();
   }
 
   var filterInput = document.getElementById('show-filter');
