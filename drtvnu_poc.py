@@ -1167,11 +1167,6 @@ def write_index(feeds, output_dir):
             if image
             else '<div class="cover placeholder"></div>'
         )
-        badge = (
-            '<span class="badge badge-recent">Netop tilføjet</span>'
-            if f.get("recent")
-            else ""
-        )
         group = f.get("group") or ("recent" if f.get("recent") else "pinned")
         if group not in group_rows:
             group = "pinned"
@@ -1179,7 +1174,7 @@ def write_index(feeds, output_dir):
         group_rows[group].append(
             f"""      <tr>
         <td class="cover-cell">{cover}</td>
-        <td class="name"><div class="name-line"><button class="fav" type="button" data-slug="{slug}" aria-pressed="false" aria-label="Favorit" title="Favorit">☆</button><a class="show-link" href="#{slug}" data-slug="{slug}" data-title="{title_attr}">{title}</a>{badge}</div><div class="desc">{desc}</div></td>
+        <td class="name"><div class="name-line"><button class="fav" type="button" data-slug="{slug}" aria-pressed="false" aria-label="Favorit" title="Favorit">☆</button><a class="show-link" href="#{slug}" data-slug="{slug}" data-title="{title_attr}">{title}</a></div><div class="desc">{desc}</div></td>
         <td class="count">{escape(count_label)}</td>
         <td class="actions"><button class="copy" data-url="{escape(feed_url)}">Kopiér feed-URL</button> <a class="button" href="{slug}/feed.xml">RSS</a></td>
       </tr>"""
@@ -1234,7 +1229,7 @@ def render_shows_page(groups, updated_label):
     td.cover-cell { width: 72px; padding-right: 0; }
     .name-line { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem; min-width: 0; }
     .badge { display: inline-block; font-size: .68rem; font-weight: 650; line-height: 1.4; padding: .1rem .5rem; border-radius: 999px; white-space: nowrap; background: rgba(176, 30, 36, .12); color: var(--accent); }
-    @media (prefers-color-scheme: dark) { .badge-recent, .badge-unseen { background: rgba(255, 107, 114, .16); } }
+    @media (prefers-color-scheme: dark) { .badge-unseen { background: rgba(255, 107, 114, .16); } }
     .ep-title .badge { margin-left: .35rem; vertical-align: middle; }
     .name a { color: inherit; font-weight: 650; text-decoration: none; }
     .name a:hover { color: var(--accent); }
@@ -1881,6 +1876,13 @@ def parse_published_groups(existing_shows):
                 grouped["pinned"].append(block)
         active_rows.sort(key=lambda item: (item[0], item[1]), reverse=True)
         grouped["active"] = [block for _, _, block in active_rows]
+    recent_badge = re.compile(
+        r'\s*<span class="badge badge-recent">Netop tilføjet</span>'
+    )
+    grouped = {
+        key: [recent_badge.sub("", item) for item in items]
+        for key, items in grouped.items()
+    }
     return [
         (key, labels[key], grouped[key])
         for key, _ in SHOW_GROUPS
