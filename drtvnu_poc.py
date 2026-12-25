@@ -73,16 +73,7 @@ SHOWS = [
 # Every show in the built-in SHOWS list is also pinned when running --recent.
 PINNED_SLUGS = {show["slug"] for show in SHOWS}
 
-LIVE_CHANNELS = [
-    {"slug": "dr1", "title": "DR1", "channel_id": "c01"},
-    {"slug": "dr2", "title": "DR2", "channel_id": "c02"},
-    {"slug": "dr3", "title": "DR3", "channel_id": "c03"},
-    {"slug": "dr-ramasjang", "title": "DR Ramasjang", "channel_id": "c04"},
-    {"slug": "dr-ultra", "title": "DR Ultra", "channel_id": "c05"},
-    {"slug": "dr-minisjang", "title": "DR Minisjang", "channel_id": "c06"},
-    {"slug": "drtv-ekstra", "title": "DRTV Ekstra", "channel_id": "c08"},
-    {"slug": "drtv-live", "title": "DRTV Live", "channel_id": "c09"},
-]
+LIVE_LIST_ID = "77589cbe-69d7-8dc6-88f8-40efaf8a49a3"  # DRTV "Se live tv"
 
 SHOW_GROUPS = [
     ("live", "Live"),
@@ -458,6 +449,50 @@ def slug_from_show_path(path):
     segment = path.rstrip("/").split("/")[-1]
     match = re.match(r"^(.*)_\d+$", segment)
     return match.group(1) if match else segment
+
+
+def discover_live_channels(token):
+    query = common_query()
+    query.update({"page": "1", "page_size": "50", "order": "Desc"})
+    res = http_json(
+        f"{API_BASE}/lists/{LIVE_LIST_ID}?{urllib.parse.urlencode(query)}",
+        headers=api_headers(token),
+    )
+    channels = []
+    seen_slugs = set()
+    for item in res.get("items") or []:
+        path = item.get("path") or ""
+        if not path.startswith("/kanal/"):
+            continue
+        channel_id = path.strip("/").split("/")[-1]
+        slug = slug_from_show_path(path)
+        if not channel_id or not slug or slug in seen_slugs:
+            continue
+        custom = item.get("customFields") or {}
+        title = (
+            custom.get("BrandingChannelDisplayName")
+            or item.get("title")
+            or item.get("name")
+            or slug
+        )
+        description = (
+            item.get("shortDescription")
+            or item.get("description")
+            or f"Direkte TV fra {title}."
+        )
+        images = item.get("images") or {}
+        image = images.get("tile") or images.get("wallpaper") or ""
+        seen_slugs.add(slug)
+        channels.append(
+            {
+                "slug": slug,
+                "title": title,
+                "channel_id": channel_id,
+                "description": description,
+                "image": image,
+            }
+        )
+    return channels
 
 
 def discover_recent_shows(token, limit, show_path_by_id=None):
@@ -1066,7 +1101,8 @@ def build_live_feed(channel, token, output_dir, verify_streams=False):
     if not stream:
         raise RuntimeError(f"no live stream for {title}")
     stream_url = stream["url"]
-    description = f"Direkte TV fra {title}."
+    description = channel.get("description") or f"Direkte TV fra {title}."
+    channel_image = channel.get("image") or ""
     guid = f"{slug}-live"
     item_title = f"{title}: Live"
     link = (
@@ -1087,6 +1123,13 @@ def build_live_feed(channel, token, output_dir, verify_streams=False):
         "    <itunes:author>DR</itunes:author>",
         "    <itunes:explicit>false</itunes:explicit>",
         '    <itunes:category text="TV &amp; Film"/>',
+    ]
+    if channel_image:
+        lines += [
+            f'    <itunes:image href="{escape(channel_image)}"/>',
+            f"    <image><url>{escape(channel_image)}</url><title>{escape(title)}</title><link>{escape(channel_link)}</link></image>",
+        ]
+    lines += [
         "    <item>",
         f"      <title>{escape(item_title)}</title>",
         f'      <guid isPermaLink="false">{escape(guid)}</guid>',
@@ -1109,7 +1152,7 @@ def build_live_feed(channel, token, output_dir, verify_streams=False):
         "description": description,
         "count": 1,
         "count_label": "Live",
-        "image": "",
+        "image": channel_image,
         "recent": False,
         "group": "live",
         "latest": None,
@@ -2392,6 +2435,11 @@ def main():
             entry["latest"] = latest
             entry["latest_title"] = latest_title
         save_shows_index(index)
+    live_channels = []
+    try:
+        live_channels = discover_live_channels(token)
+    except Exception as e:
+        print(f"FAILED live discovery: {e}", file=sys.stderr)
     live_feeds_by_slug = {}
     with ThreadPoolExecutor(max_workers=SHOW_WORKERS) as pool:
         futures = {
@@ -2402,7 +2450,7 @@ def main():
                 args.output_dir,
                 args.verify_streams,
             ): channel
-            for channel in LIVE_CHANNELS
+            for channel in live_channels
         }
         for future in as_completed(futures):
             channel = futures[future]
@@ -2413,7 +2461,7 @@ def main():
     feeds = [feeds_by_slug[s["slug"]] for s in shows if s["slug"] in feeds_by_slug]
     feeds += [
         live_feeds_by_slug[channel["slug"]]
-        for channel in LIVE_CHANNELS
+        for channel in live_channels
         if channel["slug"] in live_feeds_by_slug
     ]
     write_index(feeds, args.output_dir)
