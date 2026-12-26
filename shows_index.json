@@ -1,6 +1,6 @@
 {
-  "batch_offset": 1400,
-  "updated_at": "2026-12-25T21:38:12Z",
+  "batch_offset": 1500,
+  "updated_at": "2026-12-26T05:02:39Z",
   "shows": {
     "/serie/10-aar-senere_580994": {
       "title": "10 år senere",
@@ -5372,6 +5372,11 @@
       "latest_title": "Hjælp, jeg har fået en træbåd",
       "id": "7a9a0c12-dd2c-4348-8f78-262bae22d4aa"
     },
+    "/serie/hjaelp-vi-har-koebt-en-fransk-roenne_631348": {
+      "title": "",
+      "latest": "2026-12-26T05:00:00+00:00",
+      "latest_title": "Hjælp, vi har købt en fransk rønne!: Specialiteter og svensk standard"
+    },
     "/serie/hjaelp-vi-skal-foede_87318": {
       "title": "Hjælp, vi skal føde",
       "latest": "2013-04-11T19:00:20+00:00",
@@ -9922,8 +9927,8 @@
     },
     "/serie/pokemon-_-sol-og-maane_606810": {
       "title": "Pokémon - Sol og måne",
-      "latest": "2026-12-25T04:55:00+00:00",
-      "latest_title": "Pokémon - Sol og måne: Finalerivaler",
+      "latest": "2026-12-26T04:55:00+00:00",
+      "latest_title": "Pokémon - Sol og måne: En champion på banen",
       "id": "22449094-9e0d-409b-863f-f162324337aa"
     },
     "/serie/politiet-indefra_214585": {
