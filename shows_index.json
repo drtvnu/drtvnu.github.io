@@ -1,6 +1,6 @@
 {
-  "batch_offset": 1600,
-  "updated_at": "2026-12-27T05:07:24Z",
+  "batch_offset": 1700,
+  "updated_at": "2026-12-27T20:58:08Z",
   "shows": {
     "/serie/10-aar-senere_580994": {
       "title": "10 år senere",
@@ -1216,8 +1216,8 @@
     },
     "/serie/bluey_227278": {
       "title": "Bluey",
-      "latest": "2022-11-18T06:24:52+00:00",
-      "latest_title": "Bluey: Frisør",
+      "latest": "2022-11-19T06:22:42+00:00",
+      "latest_title": "Bluey: Stubfest",
       "id": "e37668b4-e98b-4159-91a1-6e58024c975f"
     },
     "/serie/blyppernes-foerste-aar_456536": {
@@ -4930,8 +4930,8 @@
     },
     "/serie/gudstjenesten_7057": {
       "title": "Gudstjenesten",
-      "latest": "2026-12-25T09:00:00+00:00",
-      "latest_title": "Gudstjenesten: fra Virum Kirke",
+      "latest": "2026-12-27T09:00:32+00:00",
+      "latest_title": "Gudstjenesten: Mathias Norsgaard - Hvem ser dem, der står i skyggen?",
       "id": "0396f5b4-1594-493a-a571-91bdf776439c"
     },
     "/serie/guld-i-koebstaederne_7148": {
@@ -9747,8 +9747,8 @@
     },
     "/serie/paw-patrol_633512": {
       "title": "Paw Patrol",
-      "latest": "2024-09-12T14:36:25+00:00",
-      "latest_title": "Paw Patrol: Vandvovserne redder et havræs",
+      "latest": "2026-02-20T15:37:52+00:00",
+      "latest_title": "Paw Patrol: Vovserne redder et babyrensdyr",
       "id": "9eeab10c-31e3-4f4d-9b40-339c977b4244"
     },
     "/serie/peitersen-og-de-store-oceaner_56769": {
@@ -10125,8 +10125,8 @@
     },
     "/serie/pyjamasheltene_6827": {
       "title": "Pyjamasheltene",
-      "latest": "2024-10-23T16:11:24+00:00",
-      "latest_title": "Pyjamasheltene: Dragedans",
+      "latest": "2024-10-27T17:04:55+00:00",
+      "latest_title": "Pyjamasheltene: Carly og Cartoka, del 1",
       "id": "73a03891-9f53-492c-b736-2a49036bb729"
     },
     "/serie/quizdyrene_473021": {
@@ -12693,8 +12693,8 @@
     },
     "/serie/tva_358871": {
       "title": "TVA",
-      "latest": "2026-12-26T17:30:00+00:00",
-      "latest_title": "TVA: Bil med syv teenagere torpederer hus",
+      "latest": "2026-12-27T20:00:00+00:00",
+      "latest_title": "TVA: EU-venlig kemiprofessor favorit til præsidentposten i Serbien",
       "id": "67fee48a-5088-4298-b1b6-ea0f076411ec"
     },
     "/serie/tvaers-gennem-canada_628342": {
@@ -12975,8 +12975,8 @@
     },
     "/serie/underdogs_634927": {
       "title": "Underdogs - De sjove, de skøre og de utroligt klamme",
-      "latest": "2026-12-25T07:17:49+00:00",
-      "latest_title": "Underdogs - De sjove, de skøre og de utroligt klamme: Snyd og bedrag",
+      "latest": "2026-12-27T12:47:28+00:00",
+      "latest_title": "Underdogs - De sjove, de skøre og de utroligt klamme: Ulækre løsninger",
       "id": "06ed59b1-fa08-4c98-a552-8b52b35a563f"
     },
     "/serie/undergrundsbanken_615093": {
