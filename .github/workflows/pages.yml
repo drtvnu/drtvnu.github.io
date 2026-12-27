@@ -4,7 +4,9 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 4 * * *"
+    # 05:00/17:00 UTC in summer and 06:00/18:00 UTC in winter are 07:00/19:00 CET/CEST.
+    # The prepare job keeps only the slot matching the current Copenhagen hour.
+    - cron: "0 5,6,17,18 * * *"
   workflow_dispatch:
 
 permissions:
@@ -17,12 +19,41 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.window.outputs.run }}
+    steps:
+      - name: Check Copenhagen schedule window
+        id: window
+        run: |
+          if [ "$GITHUB_EVENT_NAME" != "schedule" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          hour=$(TZ=Europe/Copenhagen date +%-H)
+          if [ "$hour" = "7" ] || [ "$hour" = "19" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping scheduled run at local hour $hour"
+          fi
+
   build:
+    needs: prepare
+    if: ${{ needs.prepare.outputs.run == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Random schedule jitter
+        if: ${{ github.event_name == 'schedule' }}
+        run: |
+          delay=$((RANDOM % 900))
+          echo "Delaying scheduled run by ${delay}s"
+          sleep "$delay"
 
       - uses: actions/setup-python@v5
         with:

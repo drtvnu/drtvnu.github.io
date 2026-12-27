@@ -44,8 +44,9 @@ HEAD check on every HLS manifest (slower; off by default).
 ## Deployment
 
 `.github/workflows/pages.yml` builds the site into `_site` and deploys it with
-GitHub Pages Actions on every push to `main`, on a daily schedule, and on
-manual dispatch.
+GitHub Pages Actions on every push to `main`, on a twice-daily schedule around
+07:00 and 19:00 Danish time (with a small random delay), and on manual
+dispatch.
 
 Add these repository secrets under **Settings → Secrets and variables → Actions**:
 
