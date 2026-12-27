@@ -1,6 +1,6 @@
 {
-  "batch_offset": 1500,
-  "updated_at": "2026-12-26T05:02:39Z",
+  "batch_offset": 1600,
+  "updated_at": "2026-12-27T05:07:24Z",
   "shows": {
     "/serie/10-aar-senere_580994": {
       "title": "10 år senere",
@@ -1216,8 +1216,8 @@
     },
     "/serie/bluey_227278": {
       "title": "Bluey",
-      "latest": "2022-11-17T06:25:05+00:00",
-      "latest_title": "Bluey: Squash",
+      "latest": "2022-11-18T06:24:52+00:00",
+      "latest_title": "Bluey: Frisør",
       "id": "e37668b4-e98b-4159-91a1-6e58024c975f"
     },
     "/serie/blyppernes-foerste-aar_456536": {
@@ -2170,8 +2170,8 @@
     },
     "/serie/de-naeste_634934": {
       "title": "De Næste",
-      "latest": "2026-12-20T05:00:00+00:00",
-      "latest_title": "De Næste: Steffen Brandt",
+      "latest": "2026-12-27T05:00:00+00:00",
+      "latest_title": "De Næste: Jada",
       "id": "77a2f716-c039-4029-9506-5e5c8859aca1"
     },
     "/serie/de-nye-laeger_593193": {
@@ -7785,7 +7785,7 @@
     },
     "/serie/ludwig-_-krydsordsdetektiven_601182": {
       "title": "Ludwig - Krydsordsdetektiven",
-      "latest": "2026-10-09T04:00:00+00:00",
+      "latest": "2026-12-27T05:00:00+00:00",
       "latest_title": "Ludwig - Krydsordsdetektiven",
       "id": "2113c425-aa8e-48c0-84cd-389a79db6114"
     },
@@ -9927,8 +9927,8 @@
     },
     "/serie/pokemon-_-sol-og-maane_606810": {
       "title": "Pokémon - Sol og måne",
-      "latest": "2026-12-26T04:55:00+00:00",
-      "latest_title": "Pokémon - Sol og måne: En champion på banen",
+      "latest": "2026-12-27T04:55:00+00:00",
+      "latest_title": "Pokémon - Sol og måne: En konfrontation på Z-træk",
       "id": "22449094-9e0d-409b-863f-f162324337aa"
     },
     "/serie/politiet-indefra_214585": {
@@ -12225,8 +12225,8 @@
     },
     "/serie/tempo_631377": {
       "title": "Tempo",
-      "latest": "2026-12-19T11:00:00+00:00",
-      "latest_title": "Tempo: Kan jeg blive DJ på 5 dage?",
+      "latest": "2026-12-27T05:00:00+00:00",
+      "latest_title": "Tempo: Her er de bedste sange i 2026",
       "id": "cf5e32e6-49cc-44e4-b564-f3215e1935e9"
     },
     "/serie/teorien-om-det-hele-_-med-holger-bech-nielsen_156906": {
@@ -12693,8 +12693,8 @@
     },
     "/serie/tva_358871": {
       "title": "TVA",
-      "latest": "2026-12-25T17:30:00+00:00",
-      "latest_title": "TVA: Nedskudt objekt var formentlig russisk missil",
+      "latest": "2026-12-26T17:30:00+00:00",
+      "latest_title": "TVA: Bil med syv teenagere torpederer hus",
       "id": "67fee48a-5088-4298-b1b6-ea0f076411ec"
     },
     "/serie/tvaers-gennem-canada_628342": {
