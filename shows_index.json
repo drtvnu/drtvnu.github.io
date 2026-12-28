@@ -1,6 +1,6 @@
 {
-  "batch_offset": 1700,
-  "updated_at": "2026-12-27T20:58:08Z",
+  "batch_offset": 1800,
+  "updated_at": "2026-12-28T18:49:45Z",
   "shows": {
     "/serie/10-aar-senere_580994": {
       "title": "10 år senere",
@@ -298,8 +298,8 @@
     },
     "/serie/aftenshowet_183770": {
       "title": "Aftenshowet",
-      "latest": "2026-12-23T18:00:46+00:00",
-      "latest_title": "Aftenshowet: Lillejuleaften: Julens vigtigste budskab",
+      "latest": "2026-12-28T18:00:40+00:00",
+      "latest_title": "Aftenshowet: Vinterens største pantdag: Kasper er vild med at pante",
       "id": "58d8029a-7064-4f9e-bd5b-b32c00f6e11c"
     },
     "/serie/agent-samsam_402108": {
@@ -1216,8 +1216,8 @@
     },
     "/serie/bluey_227278": {
       "title": "Bluey",
-      "latest": "2022-11-19T06:22:42+00:00",
-      "latest_title": "Bluey: Stubfest",
+      "latest": "2022-11-20T06:23:45+00:00",
+      "latest_title": "Bluey: Det bedste jeg ved",
       "id": "e37668b4-e98b-4159-91a1-6e58024c975f"
     },
     "/serie/blyppernes-foerste-aar_456536": {
@@ -8799,7 +8799,7 @@
     },
     "/serie/morgenandagten_429428": {
       "title": "Morgenandagten",
-      "latest": "2026-12-24T07:05:00+00:00",
+      "latest": "2026-12-28T07:05:00+00:00",
       "latest_title": "Morgenandagten",
       "id": "9381f00c-0fd3-4cbf-9acc-3ecc4396f81a"
     },
@@ -9927,8 +9927,8 @@
     },
     "/serie/pokemon-_-sol-og-maane_606810": {
       "title": "Pokémon - Sol og måne",
-      "latest": "2026-12-27T04:55:00+00:00",
-      "latest_title": "Pokémon - Sol og måne: En konfrontation på Z-træk",
+      "latest": "2026-12-27T12:19:06+00:00",
+      "latest_title": "Pokémon - Sol og måne: Masken falder",
       "id": "22449094-9e0d-409b-863f-f162324337aa"
     },
     "/serie/politiet-indefra_214585": {
@@ -10357,6 +10357,11 @@
       "latest_title": "Rick Stein elsker mad: Cumbria",
       "id": "723cc862-3c8d-433d-ad05-3095db252b70"
     },
+    "/serie/riddere_623409": {
+      "title": "",
+      "latest": "2026-12-28T05:00:00+00:00",
+      "latest_title": "Jan & Morten i middelalderen: The Danish monster"
+    },
     "/serie/rig-paa-religion_44779": {
       "title": "Rig på religion",
       "latest": "2018-11-18T05:00:00+00:00",
@@ -10473,8 +10478,8 @@
     },
     "/serie/rubble-and-co_491775": {
       "title": "Rubble & Co",
-      "latest": "2025-10-17T14:24:27+00:00",
-      "latest_title": "Rubble & Co: Bygger et springvandsshow",
+      "latest": "2026-10-22T14:37:16+00:00",
+      "latest_title": "Rubble & Co: Gør juleaften magisk",
       "id": "11613fca-1251-4c31-8981-4f2910a871fc"
     },
     "/serie/rudi-er-bange_6849": {
@@ -11655,8 +11660,8 @@
     },
     "/serie/spidey-og-hans-fantastiske-venner_631115": {
       "title": "Spidey og hans fantastiske venner",
-      "latest": "2026-12-13T09:31:40+00:00",
-      "latest_title": "Spidey og hans fantastiske venner: Stjålen net-base",
+      "latest": "2026-11-15T09:33:11+00:00",
+      "latest_title": "Spidey og hans fantastiske venner: Det rene pip",
       "id": "e4ecdfd0-755b-43b1-8189-e8cd0bd8a482"
     },
     "/serie/spies-og-morgenbolledamerne_323550": {
@@ -12069,7 +12074,7 @@
     },
     "/serie/ta_daaa_632940": {
       "title": "Ta-Daaa!",
-      "latest": "2026-12-04T05:00:00+00:00",
+      "latest": "2026-12-28T05:00:00+00:00",
       "latest_title": "Ta-Daaa!",
       "id": "c962e5a4-8785-48b6-828c-56323f5a98e4"
     },
@@ -12207,7 +12212,7 @@
     },
     "/serie/tegnnyt_18985": {
       "title": "TegnNyt",
-      "latest": "2026-12-23T16:00:00+00:00",
+      "latest": "2026-12-28T16:00:00+00:00",
       "latest_title": "TegnNyt",
       "id": "84e66c50-0e61-4efe-a878-3951e6b354d1"
     },
@@ -12693,8 +12698,8 @@
     },
     "/serie/tva_358871": {
       "title": "TVA",
-      "latest": "2026-12-27T20:00:00+00:00",
-      "latest_title": "TVA: EU-venlig kemiprofessor favorit til præsidentposten i Serbien",
+      "latest": "2026-12-28T17:30:00+00:00",
+      "latest_title": "TVA: USA har bombet mål i Cubas hovedstad Havana",
       "id": "67fee48a-5088-4298-b1b6-ea0f076411ec"
     },
     "/serie/tvaers-gennem-canada_628342": {
@@ -13557,7 +13562,7 @@
     },
     "/serie/vores-vejr_7104": {
       "title": "Vores Vejr",
-      "latest": "2026-12-23T17:50:00+00:00",
+      "latest": "2026-12-28T17:50:00+00:00",
       "latest_title": "Vores Vejr",
       "id": "f15266fb-8b73-4756-b1c1-bb7b40ef159d"
     },
