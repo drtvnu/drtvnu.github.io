@@ -1,6 +1,6 @@
 {
-  "batch_offset": 1800,
-  "updated_at": "2026-12-28T18:49:45Z",
+  "batch_offset": 1900,
+  "updated_at": "2026-12-29T06:31:59Z",
   "shows": {
     "/serie/10-aar-senere_580994": {
       "title": "10 år senere",
@@ -139,6 +139,11 @@
       "latest": "2023-12-20T05:00:00+00:00",
       "latest_title": "6 dage til zen: Kan den her følelse vare ved?",
       "id": "7f13bfdb-17cd-4e1e-aec5-1a3461de9e81"
+    },
+    "/serie/6641023025566": {
+      "title": "",
+      "latest": "2026-12-29T05:00:00+00:00",
+      "latest_title": "Die Delegation - Med Heino Hansen: Silkeborg-dasket"
     },
     "/serie/755435492000": {
       "title": "Sherlock",
@@ -298,7 +303,7 @@
     },
     "/serie/aftenshowet_183770": {
       "title": "Aftenshowet",
-      "latest": "2026-12-28T18:00:40+00:00",
+      "latest": "2026-12-28T18:00:20+00:00",
       "latest_title": "Aftenshowet: Vinterens største pantdag: Kasper er vild med at pante",
       "id": "58d8029a-7064-4f9e-bd5b-b32c00f6e11c"
     },
@@ -1216,8 +1221,8 @@
     },
     "/serie/bluey_227278": {
       "title": "Bluey",
-      "latest": "2022-11-20T06:23:45+00:00",
-      "latest_title": "Bluey: Det bedste jeg ved",
+      "latest": "2022-11-21T06:26:46+00:00",
+      "latest_title": "Bluey: Far afleverer",
       "id": "e37668b4-e98b-4159-91a1-6e58024c975f"
     },
     "/serie/blyppernes-foerste-aar_456536": {
@@ -9927,8 +9932,8 @@
     },
     "/serie/pokemon-_-sol-og-maane_606810": {
       "title": "Pokémon - Sol og måne",
-      "latest": "2026-12-27T12:19:06+00:00",
-      "latest_title": "Pokémon - Sol og måne: Masken falder",
+      "latest": "2026-12-29T04:55:00+00:00",
+      "latest_title": "Pokémon - Sol og måne: Kamp, kamp og atter kamp",
       "id": "22449094-9e0d-409b-863f-f162324337aa"
     },
     "/serie/politiet-indefra_214585": {
@@ -10940,7 +10945,7 @@
     },
     "/serie/selmas-saga_635341": {
       "title": "Selmas saga",
-      "latest": "2018-12-22T05:00:00+00:00",
+      "latest": "2018-12-24T05:00:00+00:00",
       "latest_title": "Selmas saga",
       "id": "02c60d14-4c9f-45ec-8f28-52f3539b53ff"
     },
@@ -12698,8 +12703,8 @@
     },
     "/serie/tva_358871": {
       "title": "TVA",
-      "latest": "2026-12-28T17:30:00+00:00",
-      "latest_title": "TVA: USA har bombet mål i Cubas hovedstad Havana",
+      "latest": "2026-12-29T06:00:00+00:00",
+      "latest_title": "TVA: Cuba advarer USA efter angreb",
       "id": "67fee48a-5088-4298-b1b6-ea0f076411ec"
     },
     "/serie/tvaers-gennem-canada_628342": {
