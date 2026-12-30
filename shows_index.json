@@ -1,6 +1,6 @@
 {
-  "batch_offset": 2000,
-  "updated_at": "2026-12-29T18:57:51Z",
+  "batch_offset": 2100,
+  "updated_at": "2026-12-30T07:07:30Z",
   "shows": {
     "/serie/10-aar-senere_580994": {
       "title": "10 år senere",
@@ -80,6 +80,12 @@
       "latest_title": "180 dage på plejehjem",
       "id": "e24c73f3-de12-4301-ba1d-3b46cbd4d18a"
     },
+    "/serie/1903233354000": {
+      "title": "Walter og Trofast",
+      "latest": null,
+      "latest_title": null,
+      "id": "662fdb69-9d19-4e4f-8868-09d62eda173d"
+    },
     "/serie/2-doegn_618212": {
       "title": "2 døgn",
       "latest": "2026-09-18T04:00:00+00:00",
@@ -109,6 +115,12 @@
       "latest": "2018-10-28T05:00:00+00:00",
       "latest_title": "25 år og borgmester: Job eller venner?",
       "id": "837c40ea-2fc7-42f6-9c04-c22a5cc4c3af"
+    },
+    "/serie/2627593389000": {
+      "title": "Efterskolen",
+      "latest": null,
+      "latest_title": null,
+      "id": "37f18dd2-f177-4e31-9953-d39056771490"
     },
     "/serie/2718818944000": {
       "title": "Forført til at smugle - en partypiges bekendelser",
@@ -140,10 +152,17 @@
       "latest_title": "6 dage til zen: Kan den her følelse vare ved?",
       "id": "7f13bfdb-17cd-4e1e-aec5-1a3461de9e81"
     },
+    "/serie/6640829364667": {
+      "title": "Grand Prix Guld",
+      "latest": null,
+      "latest_title": null,
+      "id": "064b64d8-dfa5-4c67-aef4-017e70d6425b"
+    },
     "/serie/6641023025566": {
-      "title": "",
+      "title": "Die Delegation - Med Heino Hansen",
       "latest": "2026-12-29T05:00:00+00:00",
-      "latest_title": "Die Delegation - Med Heino Hansen: Silkeborg-dasket"
+      "latest_title": "Die Delegation - Med Heino Hansen: Silkeborg-dasket",
+      "id": "c63eaec0-d227-454b-9b81-b86aeb13038b"
     },
     "/serie/755435492000": {
       "title": "Sherlock",
@@ -1221,8 +1240,8 @@
     },
     "/serie/bluey_227278": {
       "title": "Bluey",
-      "latest": "2022-11-21T06:26:46+00:00",
-      "latest_title": "Bluey: Far afleverer",
+      "latest": "2022-11-22T06:26:20+00:00",
+      "latest_title": "Bluey: Bingo",
       "id": "e37668b4-e98b-4159-91a1-6e58024c975f"
     },
     "/serie/blyppernes-foerste-aar_456536": {
@@ -1369,6 +1388,12 @@
       "latest_title": "Bondeblod: I skælder os hele tiden ud",
       "id": "01bf0914-5d12-4ddc-993c-6567559742e3"
     },
+    "/serie/boogie_634965": {
+      "title": "Boogie",
+      "latest": null,
+      "latest_title": null,
+      "id": "5ec955b1-fad2-4015-ba7c-ec8689a4c090"
+    },
     "/serie/boosnoo_489186": {
       "title": "BooSnoo",
       "latest": "2026-11-06T05:00:00+00:00",
@@ -1488,6 +1513,12 @@
       "latest": "2015-10-29T19:29:53+00:00",
       "latest_title": "Business på Bryllupsøen",
       "id": "e04e41d9-f781-41bd-b6d3-673a290cde82"
+    },
+    "/serie/busters-verden_627997": {
+      "title": "Busters verden",
+      "latest": null,
+      "latest_title": null,
+      "id": "8a0a2760-da95-4c22-94c9-04ad3d21cc80"
     },
     "/serie/byen-med-det-giftige-vand_291323": {
       "title": "Byen med det giftige vand",
@@ -2893,6 +2924,12 @@
       "latest_title": "Døren går op - hvem kommer ind?",
       "id": "e8f48df1-5627-494e-a1be-b8f7d0f0b173"
     },
+    "/serie/dolph-and-wulff_633841": {
+      "title": "Dolph & Wulff",
+      "latest": null,
+      "latest_title": null,
+      "id": "7a94afa1-8328-41b6-a30e-633815fd77ff"
+    },
     "/serie/domino_557755": {
       "title": "Domino",
       "latest": "1991-11-16T00:00:00+00:00",
@@ -2928,6 +2965,12 @@
       "latest": "2015-12-27T20:17:04+00:00",
       "latest_title": "Downton Abbey",
       "id": "c382ae73-7f1e-4e61-82bc-363945c0420d"
+    },
+    "/serie/dr-dip_509893": {
+      "title": "Dr. Dip",
+      "latest": null,
+      "latest_title": null,
+      "id": "0f094489-3de3-4af9-863e-92317987aa23"
     },
     "/serie/dr2-soundtrack_162433": {
       "title": "DR2 Soundtrack",
@@ -5378,9 +5421,10 @@
       "id": "7a9a0c12-dd2c-4348-8f78-262bae22d4aa"
     },
     "/serie/hjaelp-vi-har-koebt-en-fransk-roenne_631348": {
-      "title": "",
+      "title": "Hjælp, vi har købt en fransk rønne!",
       "latest": "2026-12-26T05:00:00+00:00",
-      "latest_title": "Hjælp, vi har købt en fransk rønne!: Specialiteter og svensk standard"
+      "latest_title": "Hjælp, vi har købt en fransk rønne!: Specialiteter og svensk standard",
+      "id": "9ade5434-e19d-4af3-a4ad-5982f4c8d6bb"
     },
     "/serie/hjaelp-vi-skal-foede_87318": {
       "title": "Hjælp, vi skal føde",
@@ -8804,7 +8848,7 @@
     },
     "/serie/morgenandagten_429428": {
       "title": "Morgenandagten",
-      "latest": "2026-12-29T07:05:00+00:00",
+      "latest": "2026-12-30T07:05:00+00:00",
       "latest_title": "Morgenandagten",
       "id": "9381f00c-0fd3-4cbf-9acc-3ecc4396f81a"
     },
@@ -9528,6 +9572,12 @@
       "latest_title": "Otte dage, der skabte Rom: Sejren over Hannibal",
       "id": "65e9aa78-7aca-4a16-b7a4-547d6a81caeb"
     },
+    "/serie/our-piggy_632957": {
+      "title": "Lille Gris",
+      "latest": null,
+      "latest_title": null,
+      "id": "e7551d09-30db-40a3-b332-f9457e7c6b95"
+    },
     "/serie/over-graensen_211422": {
       "title": "Over grænsen",
       "latest": "2021-12-17T05:00:00+00:00",
@@ -9932,8 +9982,8 @@
     },
     "/serie/pokemon-_-sol-og-maane_606810": {
       "title": "Pokémon - Sol og måne",
-      "latest": "2026-12-29T04:55:00+00:00",
-      "latest_title": "Pokémon - Sol og måne: Kamp, kamp og atter kamp",
+      "latest": "2026-12-30T04:55:00+00:00",
+      "latest_title": "Pokémon - Sol og måne: Flammende overraskelser",
       "id": "22449094-9e0d-409b-863f-f162324337aa"
     },
     "/serie/politiet-indefra_214585": {
@@ -10363,9 +10413,10 @@
       "id": "723cc862-3c8d-433d-ad05-3095db252b70"
     },
     "/serie/riddere_623409": {
-      "title": "",
+      "title": "Jan & Morten i middelalderen",
       "latest": "2026-12-28T05:00:00+00:00",
-      "latest_title": "Jan & Morten i middelalderen: The Danish monster"
+      "latest_title": "Jan & Morten i middelalderen: The Danish monster",
+      "id": "6e51bb2d-fb59-458f-b8c6-3c2981d467eb"
     },
     "/serie/rig-paa-religion_44779": {
       "title": "Rig på religion",
@@ -12025,8 +12076,8 @@
     },
     "/serie/svampebob-firkant_357127": {
       "title": "Svampebob Firkant",
-      "latest": "2020-11-19T18:36:56+00:00",
-      "latest_title": "Svampebob Firkant: Svampebob Langbuks",
+      "latest": "2018-02-08T16:15:00+00:00",
+      "latest_title": "Svampebob Firkant: Svampebobs tilhold",
       "id": "ddb4f5ff-938e-4738-9bdb-624f0b5894b8"
     },
     "/serie/svanesang-for-en-blogger_513728": {
@@ -12097,8 +12148,8 @@
     },
     "/serie/tak-for-ingenting_560430": {
       "title": "Tak for ingenting",
-      "latest": "2025-11-28T05:00:00+00:00",
-      "latest_title": "Tak for ingenting: Bomben",
+      "latest": "2026-12-26T05:00:00+00:00",
+      "latest_title": "Tak for ingenting: Facaden",
       "id": "4a5cee3d-c7cf-48d3-856e-5c9b219642eb"
     },
     "/serie/takeover-_-far-og-mor-faar-magten_362316": {
@@ -12385,8 +12436,8 @@
     },
     "/serie/tillykke-i-skal-have-trillinger_129962": {
       "title": "Tillykke, I skal have trillinger!",
-      "latest": "2025-02-10T05:00:00+00:00",
-      "latest_title": "Tillykke, I skal have trillinger!: Får vi alle tre med hjem?",
+      "latest": null,
+      "latest_title": null,
       "id": "8e197f78-579c-4004-8f14-fd1809e810a0"
     },
     "/serie/tillykke-med-dig_545014": {
@@ -12469,8 +12520,8 @@
     },
     "/serie/tom-og-jerry_566517": {
       "title": "Tom og Jerry",
-      "latest": "2023-05-19T04:00:00+00:00",
-      "latest_title": "Tom og Jerry: Mus til salg",
+      "latest": "2023-12-24T17:18:08+00:00",
+      "latest_title": "Tom og Jerry: Julenat",
       "id": "4a44782b-a3d2-4f1c-8bfe-52cee0d4c60c"
     },
     "/serie/tonny-toupe-show_486101": {
@@ -12703,8 +12754,8 @@
     },
     "/serie/tva_358871": {
       "title": "TVA",
-      "latest": "2026-12-29T17:30:00+00:00",
-      "latest_title": "TVA: Protester verden over efter angreb på Cuba",
+      "latest": "2026-12-30T06:00:00+00:00",
+      "latest_title": "TVA: USA's tålmodighed med Cuba er \"ikke ubegrænset\"",
       "id": "67fee48a-5088-4298-b1b6-ea0f076411ec"
     },
     "/serie/tvaers-gennem-canada_628342": {
@@ -13619,6 +13670,12 @@
       "latest_title": "Wingman: Korsfæstelsen",
       "id": "098c109c-7401-409c-a161-31bc41dc5914"
     },
+    "/serie/world-war-ii-with-tom-hanks_617270": {
+      "title": "Anden Verdenskrig med Tom Hanks",
+      "latest": "2026-12-30T05:00:00+00:00",
+      "latest_title": "Anden Verdenskrig med Tom Hanks: Begyndelsen",
+      "id": "0f6a1ca5-3507-4f94-bd9a-99156183c47c"
+    },
     "/serie/wrestlingterapi_616882": {
       "title": "Wrestlingterapi",
       "latest": "2026-09-20T04:00:00+00:00",
@@ -13650,5 +13707,5 @@
       "id": "85b5a65f-a5a3-4db4-8441-35823833c553"
     }
   },
-  "catalog_updated_at": "2026-12-22T22:50:18Z"
+  "catalog_updated_at": "2026-12-30T07:07:12Z"
 }
