@@ -1,6 +1,6 @@
 {
-  "batch_offset": 2100,
-  "updated_at": "2026-12-30T07:07:30Z",
+  "batch_offset": 2200,
+  "updated_at": "2026-12-30T18:58:54Z",
   "shows": {
     "/serie/10-aar-senere_580994": {
       "title": "10 år senere",
@@ -322,8 +322,8 @@
     },
     "/serie/aftenshowet_183770": {
       "title": "Aftenshowet",
-      "latest": "2026-12-29T18:01:42+00:00",
-      "latest_title": "Aftenshowet: Herboende cubanere reagerer på USA-angreb",
+      "latest": "2026-12-30T18:00:23+00:00",
+      "latest_title": "Aftenshowet: Flere seniorer holder nytår på højskole",
       "id": "58d8029a-7064-4f9e-bd5b-b32c00f6e11c"
     },
     "/serie/agent-samsam_402108": {
@@ -2332,8 +2332,8 @@
     },
     "/serie/deadline_7111": {
       "title": "Deadline",
-      "latest": "2026-12-22T16:29:54+00:00",
-      "latest_title": "Deadline: Gud gør comeback",
+      "latest": "2026-12-30T16:30:07+00:00",
+      "latest_title": "Deadline: Nytårstaffel",
       "id": "1c52998a-1b72-4f1e-8715-c20a92791f1d"
     },
     "/serie/debatten_7101": {
@@ -12268,7 +12268,7 @@
     },
     "/serie/tegnnyt_18985": {
       "title": "TegnNyt",
-      "latest": "2026-12-29T16:00:00+00:00",
+      "latest": "2026-12-30T16:00:00+00:00",
       "latest_title": "TegnNyt",
       "id": "84e66c50-0e61-4efe-a878-3951e6b354d1"
     },
@@ -12688,8 +12688,8 @@
     },
     "/serie/tudse-og-venner_416442": {
       "title": "Tudse og venner",
-      "latest": "2024-06-09T04:00:00+00:00",
-      "latest_title": "Tudse og venner: Brormand ved bedst",
+      "latest": "2023-11-15T05:00:00+00:00",
+      "latest_title": "Tudse og venner: En odderlig ballade",
       "id": "7394add7-9864-4888-9ae6-4cb5f484b41b"
     },
     "/serie/tutankhamons-giftige-grav_423082": {
@@ -12754,8 +12754,8 @@
     },
     "/serie/tva_358871": {
       "title": "TVA",
-      "latest": "2026-12-30T06:00:00+00:00",
-      "latest_title": "TVA: USA's tålmodighed med Cuba er \"ikke ubegrænset\"",
+      "latest": "2026-12-30T17:30:00+00:00",
+      "latest_title": "TVA: Masser af anmeldelser men kun få bøder",
       "id": "67fee48a-5088-4298-b1b6-ea0f076411ec"
     },
     "/serie/tvaers-gennem-canada_628342": {
@@ -13618,7 +13618,7 @@
     },
     "/serie/vores-vejr_7104": {
       "title": "Vores Vejr",
-      "latest": "2026-12-29T17:50:00+00:00",
+      "latest": "2026-12-30T17:50:00+00:00",
       "latest_title": "Vores Vejr",
       "id": "f15266fb-8b73-4756-b1c1-bb7b40ef159d"
     },
