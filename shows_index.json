@@ -1,6 +1,6 @@
 {
-  "batch_offset": 2200,
-  "updated_at": "2026-12-30T18:58:54Z",
+  "batch_offset": 16,
+  "updated_at": "2026-12-31T07:11:15Z",
   "shows": {
     "/serie/10-aar-senere_580994": {
       "title": "10 år senere",
@@ -82,8 +82,8 @@
     },
     "/serie/1903233354000": {
       "title": "Walter og Trofast",
-      "latest": null,
-      "latest_title": null,
+      "latest": "2000-01-04T15:30:00+00:00",
+      "latest_title": "Walter og Trofast: De gale bukser",
       "id": "662fdb69-9d19-4e4f-8868-09d62eda173d"
     },
     "/serie/2-doegn_618212": {
@@ -1240,8 +1240,8 @@
     },
     "/serie/bluey_227278": {
       "title": "Bluey",
-      "latest": "2022-11-22T06:26:20+00:00",
-      "latest_title": "Bluey: Bingo",
+      "latest": "2022-11-23T06:25:47+00:00",
+      "latest_title": "Bluey: Tæppeøen",
       "id": "e37668b4-e98b-4159-91a1-6e58024c975f"
     },
     "/serie/blyppernes-foerste-aar_456536": {
@@ -8848,7 +8848,7 @@
     },
     "/serie/morgenandagten_429428": {
       "title": "Morgenandagten",
-      "latest": "2026-12-30T07:05:00+00:00",
+      "latest": "2026-12-31T07:05:00+00:00",
       "latest_title": "Morgenandagten",
       "id": "9381f00c-0fd3-4cbf-9acc-3ecc4396f81a"
     },
@@ -9982,8 +9982,8 @@
     },
     "/serie/pokemon-_-sol-og-maane_606810": {
       "title": "Pokémon - Sol og måne",
-      "latest": "2026-12-30T04:55:00+00:00",
-      "latest_title": "Pokémon - Sol og måne: Flammende overraskelser",
+      "latest": "2026-12-31T04:55:00+00:00",
+      "latest_title": "Pokémon - Sol og måne: Fra Z til strålende Z!",
       "id": "22449094-9e0d-409b-863f-f162324337aa"
     },
     "/serie/politiet-indefra_214585": {
@@ -12754,8 +12754,8 @@
     },
     "/serie/tva_358871": {
       "title": "TVA",
-      "latest": "2026-12-30T17:30:00+00:00",
-      "latest_title": "TVA: Masser af anmeldelser men kun få bøder",
+      "latest": "2026-12-31T07:00:00+00:00",
+      "latest_title": "TVA: Otte anholdt efter fyrværkerikaos i Odense",
       "id": "67fee48a-5088-4298-b1b6-ea0f076411ec"
     },
     "/serie/tvaers-gennem-canada_628342": {
@@ -13276,8 +13276,8 @@
     },
     "/serie/vestens-vildeste-hamster_440857": {
       "title": "Vestens vildeste hamster",
-      "latest": "2024-03-06T05:00:00+00:00",
-      "latest_title": "Vestens vildeste hamster: Vi må redde hr. Cassidy",
+      "latest": null,
+      "latest_title": null,
       "id": "54ca75bb-d685-46a2-91c1-8f35cbd5cd0f"
     },
     "/serie/vesterbro_582860": {
