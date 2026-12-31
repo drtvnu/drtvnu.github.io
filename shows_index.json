@@ -1,6 +1,6 @@
 {
-  "batch_offset": 16,
-  "updated_at": "2026-12-31T07:11:15Z",
+  "batch_offset": 116,
+  "updated_at": "2026-12-31T18:55:10Z",
   "shows": {
     "/serie/10-aar-senere_580994": {
       "title": "10 år senere",
@@ -118,8 +118,8 @@
     },
     "/serie/2627593389000": {
       "title": "Efterskolen",
-      "latest": null,
-      "latest_title": null,
+      "latest": "2021-06-13T03:55:00+00:00",
+      "latest_title": "Efterskolen: Noget er på vej",
       "id": "37f18dd2-f177-4e31-9953-d39056771490"
     },
     "/serie/2718818944000": {
@@ -142,9 +142,14 @@
     },
     "/serie/5-skarpe_637622": {
       "title": "5 Skarpe",
-      "latest": "2013-12-22T20:30:18+00:00",
-      "latest_title": "5 Skarpe",
+      "latest": "2014-05-21T20:30:54+00:00",
+      "latest_title": "5 Skarpe: Kristendommens danske historie",
       "id": "9f2773a4-9d70-4ae5-8426-6f30c10a1dab"
+    },
+    "/serie/5985271611000": {
+      "title": "",
+      "latest": "2026-12-31T17:17:21+00:00",
+      "latest_title": "H.M. Kongens nytårstale: Efter H.M. Kongens nytårstale"
     },
     "/serie/6-dage-til-zen_419947": {
       "title": "6 dage til zen",
@@ -154,8 +159,8 @@
     },
     "/serie/6640829364667": {
       "title": "Grand Prix Guld",
-      "latest": null,
-      "latest_title": null,
+      "latest": "2026-12-29T19:44:29+00:00",
+      "latest_title": "Grand Prix Guld: Det' lige det",
       "id": "064b64d8-dfa5-4c67-aef4-017e70d6425b"
     },
     "/serie/6641023025566": {
@@ -12754,8 +12759,8 @@
     },
     "/serie/tva_358871": {
       "title": "TVA",
-      "latest": "2026-12-31T07:00:00+00:00",
-      "latest_title": "TVA: Otte anholdt efter fyrværkerikaos i Odense",
+      "latest": "2026-12-31T17:30:00+00:00",
+      "latest_title": "TVA: Kongeriget er styrket efter aftalen om Grønland",
       "id": "67fee48a-5088-4298-b1b6-ea0f076411ec"
     },
     "/serie/tvaers-gennem-canada_628342": {
