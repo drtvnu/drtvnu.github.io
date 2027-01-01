@@ -1,6 +1,6 @@
 {
-  "batch_offset": 116,
-  "updated_at": "2026-12-31T18:55:10Z",
+  "batch_offset": 216,
+  "updated_at": "2027-01-01T19:09:18Z",
   "shows": {
     "/serie/10-aar-senere_580994": {
       "title": "10 år senere",
@@ -148,8 +148,13 @@
     },
     "/serie/5985271611000": {
       "title": "",
-      "latest": "2026-12-31T17:17:21+00:00",
+      "latest": "2026-12-31T17:15:41+00:00",
       "latest_title": "H.M. Kongens nytårstale: Efter H.M. Kongens nytårstale"
+    },
+    "/serie/5985290348000": {
+      "title": "",
+      "latest": "2027-01-01T17:16:36+00:00",
+      "latest_title": "Statsministerens nytårstale: Efter statsministerens nytårstale"
     },
     "/serie/6-dage-til-zen_419947": {
       "title": "6 dage til zen",
@@ -717,7 +722,7 @@
     },
     "/serie/antikkrejlerne_17843": {
       "title": "Antikkrejlerne",
-      "latest": "2026-04-23T09:15:35+00:00",
+      "latest": "2026-12-31T05:00:00+00:00",
       "latest_title": "Antikkrejlerne",
       "id": "932592a6-b0fc-428a-b992-42a1ba148049"
     },
@@ -741,8 +746,8 @@
     },
     "/serie/arkitektens-hjem-_-norge_560089": {
       "title": "Arkitektens hjem - Norge",
-      "latest": "2020-05-24T08:31:05+00:00",
-      "latest_title": "Arkitektens hjem - Norge: Thomas Thorsnes",
+      "latest": null,
+      "latest_title": null,
       "id": "bb597335-a16c-4ac4-9092-6c97f5606d12"
     },
     "/serie/arkitektens-hjem-i-udlandet_204007": {
@@ -867,8 +872,8 @@
     },
     "/serie/bablo_636681": {
       "title": "Bablo",
-      "latest": "2026-12-25T04:55:00+00:00",
-      "latest_title": "Bablo: Velkommen til Bablo",
+      "latest": "2027-01-01T04:55:00+00:00",
+      "latest_title": "Bablo: Sallyshow",
       "id": "2fd3dd5d-b721-400d-b79b-f51ae62232ca"
     },
     "/serie/babylon-berlin_620931": {
@@ -1245,8 +1250,8 @@
     },
     "/serie/bluey_227278": {
       "title": "Bluey",
-      "latest": "2022-11-23T06:25:47+00:00",
-      "latest_title": "Bluey: Tæppeøen",
+      "latest": "2022-11-24T06:25:28+00:00",
+      "latest_title": "Bluey: Gæt og grimasser",
       "id": "e37668b4-e98b-4159-91a1-6e58024c975f"
     },
     "/serie/blyppernes-foerste-aar_456536": {
@@ -2541,8 +2546,8 @@
     },
     "/serie/den-store-bagedyst_135141": {
       "title": "Den store bagedyst",
-      "latest": "2026-10-31T05:00:00+00:00",
-      "latest_title": "Den store bagedyst: Forrygende finalekager og forventningspres",
+      "latest": "2026-12-31T22:30:00+00:00",
+      "latest_title": "Den store bagedyst: Med stjernedrys",
       "id": "1b725c8f-933d-47e2-a804-1ab1a741a3c9"
     },
     "/serie/den-store-dannelsesrejse_529697": {
@@ -4383,7 +4388,7 @@
     },
     "/serie/fredagstamtam_357146": {
       "title": "FredagsTamTam",
-      "latest": "2026-12-25T05:00:00+00:00",
+      "latest": "2027-01-01T05:00:00+00:00",
       "latest_title": "FredagsTamTam",
       "id": "38939752-f702-4ab1-856d-f8c609621e4d"
     },
@@ -4983,8 +4988,8 @@
     },
     "/serie/gudstjenesten_7057": {
       "title": "Gudstjenesten",
-      "latest": "2026-12-27T09:00:32+00:00",
-      "latest_title": "Gudstjenesten: Mathias Norsgaard - Hvem ser dem, der står i skyggen?",
+      "latest": "2026-12-31T23:09:56+00:00",
+      "latest_title": "Gudstjenesten: Nytårsgudstjenesten",
       "id": "0396f5b4-1594-493a-a571-91bdf776439c"
     },
     "/serie/guld-i-koebstaederne_7148": {
@@ -7491,8 +7496,8 @@
     },
     "/serie/laanerne_563793": {
       "title": "Lånerne",
-      "latest": "2026-12-25T05:00:00+00:00",
-      "latest_title": "Lånerne: En uventet gæst, del 4",
+      "latest": "2027-01-01T05:00:00+00:00",
+      "latest_title": "Lånerne: Ved dammen",
       "id": "0fb0033b-ccb7-4adb-9742-57df699b297e"
     },
     "/serie/labans-jul_625380": {
@@ -8235,8 +8240,8 @@
     },
     "/serie/mesterlige-monsterboern_366564": {
       "title": "Mesterlige monsterbørn",
-      "latest": "2026-12-25T05:00:00+00:00",
-      "latest_title": "Mesterlige monsterbørn: Den skrigende ræv",
+      "latest": "2027-01-01T05:00:00+00:00",
+      "latest_title": "Mesterlige monsterbørn: Dæmonen på vejen",
       "id": "759701d9-39fa-4d79-9ee3-3a390d12f059"
     },
     "/serie/mesterskaberne_118826": {
@@ -9249,8 +9254,8 @@
     },
     "/serie/nora-sand_559409": {
       "title": "Nora Sand",
-      "latest": "2026-01-16T05:00:00+00:00",
-      "latest_title": "Nora Sand: Kærlighedssvindleren (5:6) Forbindelsen",
+      "latest": "2026-12-31T22:30:00+00:00",
+      "latest_title": "Nora Sand: En djævelsk plan (1:6) Forsvindingen",
       "id": "853a95f1-339b-4302-8cf7-60d1c6772699"
     },
     "/serie/nordamerikas-kaempesoeer_437170": {
@@ -9555,8 +9560,8 @@
     },
     "/serie/ormhildur-den-tapre_625925": {
       "title": "Ormhildur den Tapre",
-      "latest": "2026-12-25T05:00:00+00:00",
-      "latest_title": "Ormhildur den Tapre: En fåret oplevelse",
+      "latest": "2027-01-01T05:00:00+00:00",
+      "latest_title": "Ormhildur den Tapre: Et helt bundt trolde",
       "id": "5a0eb9c0-2f14-4922-9b94-1187fd1d1101"
     },
     "/serie/os-_-det-er-bare-os_511231": {
@@ -9987,8 +9992,8 @@
     },
     "/serie/pokemon-_-sol-og-maane_606810": {
       "title": "Pokémon - Sol og måne",
-      "latest": "2026-12-31T04:55:00+00:00",
-      "latest_title": "Pokémon - Sol og måne: Fra Z til strålende Z!",
+      "latest": "2027-01-01T04:55:00+00:00",
+      "latest_title": "Pokémon - Sol og måne: Drømme om solen og månen",
       "id": "22449094-9e0d-409b-863f-f162324337aa"
     },
     "/serie/politiet-indefra_214585": {
@@ -12759,8 +12764,8 @@
     },
     "/serie/tva_358871": {
       "title": "TVA",
-      "latest": "2026-12-31T17:30:00+00:00",
-      "latest_title": "TVA: Kongeriget er styrket efter aftalen om Grønland",
+      "latest": "2027-01-01T17:30:00+00:00",
+      "latest_title": "TVA: AI, udlændinge og økonomi fylder i nytårstale",
       "id": "67fee48a-5088-4298-b1b6-ea0f076411ec"
     },
     "/serie/tvaers-gennem-canada_628342": {
