@@ -1,6 +1,6 @@
 {
-  "batch_offset": 216,
-  "updated_at": "2027-01-01T19:09:18Z",
+  "batch_offset": 316,
+  "updated_at": "2027-01-02T06:58:51Z",
   "shows": {
     "/serie/10-aar-senere_580994": {
       "title": "10 år senere",
@@ -161,6 +161,11 @@
       "latest": "2023-12-20T05:00:00+00:00",
       "latest_title": "6 dage til zen: Kan den her følelse vare ved?",
       "id": "7f13bfdb-17cd-4e1e-aec5-1a3461de9e81"
+    },
+    "/serie/6640568161952": {
+      "title": "",
+      "latest": "2027-01-02T05:00:00+00:00",
+      "latest_title": "Far - ikke for sjov: Giv op!"
     },
     "/serie/6640829364667": {
       "title": "Grand Prix Guld",
@@ -1250,8 +1255,8 @@
     },
     "/serie/bluey_227278": {
       "title": "Bluey",
-      "latest": "2022-11-24T06:25:28+00:00",
-      "latest_title": "Bluey: Gæt og grimasser",
+      "latest": "2022-11-25T06:28:46+00:00",
+      "latest_title": "Bluey: Klister-gekko",
       "id": "e37668b4-e98b-4159-91a1-6e58024c975f"
     },
     "/serie/blyppernes-foerste-aar_456536": {
@@ -1400,8 +1405,8 @@
     },
     "/serie/boogie_634965": {
       "title": "Boogie",
-      "latest": null,
-      "latest_title": null,
+      "latest": "2005-12-31T12:12:04+00:00",
+      "latest_title": "Boogie: Nytårsshow",
       "id": "5ec955b1-fad2-4015-ba7c-ec8689a4c090"
     },
     "/serie/boosnoo_489186": {
@@ -1526,14 +1531,14 @@
     },
     "/serie/busters-verden_627997": {
       "title": "Busters verden",
-      "latest": null,
-      "latest_title": null,
+      "latest": "1984-02-11T17:59:42+00:00",
+      "latest_title": "Busters verden: Joannas fest",
       "id": "8a0a2760-da95-4c22-94c9-04ad3d21cc80"
     },
     "/serie/byen-med-det-giftige-vand_291323": {
       "title": "Byen med det giftige vand",
-      "latest": "2021-12-31T05:00:00+00:00",
-      "latest_title": "Byen med det giftige vand: Splittelsen",
+      "latest": null,
+      "latest_title": null,
       "id": "b78a3b87-b8a5-43b6-9ef8-67517f7fce47"
     },
     "/serie/byernes-mester_403861": {
@@ -1544,8 +1549,8 @@
     },
     "/serie/byttebiksen_429568": {
       "title": "Byttebiksen",
-      "latest": "2013-05-08T15:30:29+00:00",
-      "latest_title": "Byttebiksen: 1.000-byt-kagen",
+      "latest": "2013-03-06T16:29:49+00:00",
+      "latest_title": "Byttebiksen: Rod i biksen",
       "id": "c549c21a-9812-4db5-83f9-9d318e10f7fa"
     },
     "/serie/camilla-_-boller-af-staal_19036": {
@@ -1724,14 +1729,14 @@
     },
     "/serie/conquistadorernes-storhed-og-fald_408899": {
       "title": "Conquistadorernes storhed og fald",
-      "latest": "2023-12-31T05:00:00+00:00",
-      "latest_title": "Conquistadorernes storhed og fald: En ny verden",
+      "latest": null,
+      "latest_title": null,
       "id": "6ae9709b-a16b-4566-ae03-5e70e2f5cf7b"
     },
     "/serie/container-conrad_522357": {
       "title": "Container Conrad",
-      "latest": "1995-12-02T00:00:00+00:00",
-      "latest_title": "Container Conrad: Musik",
+      "latest": null,
+      "latest_title": null,
       "id": "ec47d3d3-a87a-4015-9d7e-fcdb47bce793"
     },
     "/serie/cooper-and-fry_603943": {
@@ -2738,8 +2743,8 @@
     },
     "/serie/det-sorte-kageshow_485886": {
       "title": "Det sorte kageshow",
-      "latest": "2026-01-24T05:00:00+00:00",
-      "latest_title": "Det sorte kageshow: Kronen på værket",
+      "latest": "2027-01-02T05:00:00+00:00",
+      "latest_title": "Det sorte kageshow: Vilde træstammer",
       "id": "fde8206a-2d4d-4f2e-9aee-a9b333dd0c64"
     },
     "/serie/det-staerke-koen_426288": {
@@ -5087,6 +5092,11 @@
       "latest": "2025-12-03T05:00:00+00:00",
       "latest_title": "Hænder af guld: Et anderledes EM",
       "id": "f9f74d6f-8d27-4e1f-8338-752f0f54df3d"
+    },
+    "/serie/hallen_635177": {
+      "title": "",
+      "latest": "2026-12-31T05:00:00+00:00",
+      "latest_title": "Hallen for evigt: Lille by - store drømme"
     },
     "/serie/hallo-det-er-jul_616829": {
       "title": "Hallo, det er jul!",
@@ -9992,8 +10002,8 @@
     },
     "/serie/pokemon-_-sol-og-maane_606810": {
       "title": "Pokémon - Sol og måne",
-      "latest": "2027-01-01T04:55:00+00:00",
-      "latest_title": "Pokémon - Sol og måne: Drømme om solen og månen",
+      "latest": "2027-01-02T04:55:00+00:00",
+      "latest_title": "Pokémon - Sol og måne: Tusind tak, Alola! Rejsen fortsætter!",
       "id": "22449094-9e0d-409b-863f-f162324337aa"
     },
     "/serie/politiet-indefra_214585": {
@@ -12932,8 +12942,8 @@
     },
     "/serie/ultra-gaming_140844": {
       "title": "Ultra Gaming",
-      "latest": "2026-12-19T05:00:00+00:00",
-      "latest_title": "Ultra Gaming: Among Us med politiet",
+      "latest": "2027-01-02T05:00:00+00:00",
+      "latest_title": "Ultra Gaming: Dress To Impress i virkeligheden",
       "id": "2b08d2b4-8854-42e8-abe1-939619e77eaf"
     },
     "/serie/ultra-nas_284934": {
